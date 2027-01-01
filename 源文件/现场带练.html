@@ -1,0 +1,46 @@
+<!doctype html><html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+{{POLICY}}
+<title>AI Gym · 现场带练</title>
+<style>{{COMMON_CSS}}
+{{LIVE_CSS}}</style>
+</head>
+<body>
+<div id="stage">
+<header>
+  <div class="brand">{{LOGO}}<span>AI Gym</span></div>
+  <div class="controls">
+    <label class="session"><span>主练</span>
+      <select id="mode" aria-label="本期主练"><option value="ask">01　让 AI 先问我</option><option value="relay">02　换聊天继续</option></select>
+    </label>
+    <button class="quiet" id="full">全屏</button>
+  </div>
+</header>
+<nav id="chapters" aria-label="跳至环节"></nav>
+<main>
+  <section id="scene" aria-live="polite" aria-atomic="true">
+    <p class="eyebrow"><i class="lanes"></i><span id="phase"></span></p>
+    <h1 id="title"></h1>
+    <p id="explain"></p>
+  </section>
+  <div id="art">{{TRACK}}</div>
+  <template id="other">{{RELAY_ART}}</template>
+  <div id="board" hidden>
+    <div id="timebox">
+      <div id="clock" role="timer" aria-label="本段剩余时间">03:00</div>
+      <div id="bar"><span></span></div>
+      <div class="clock-row"><button id="start" class="btn lime">开始计时</button><button id="reset" class="light">重置本段</button><span id="clock-msg" role="status"></span></div>
+    </div>
+    <div id="prompt"><b id="cue"></b><p id="spoken"></p></div>
+  </div>
+</main>
+<footer>
+  <p id="position"></p>
+  <div class="keys">← → 切换环节　·　按 T 开始或暂停计时</div>
+  <div class="row"><button class="btn secondary" id="back">上一步</button><button class="btn" id="next"><span>进入示范</span>{{ARROW}}</button></div>
+</footer>
+</div>
+<noscript>此页面需要本地脚本。请直接使用 A4 现场印刷包第 5 页和第 8 页。</noscript>
+<div id="toast" role="status"></div>
+<script>{{COMMON_JS}}
+{{LIVE_JS}}</script></body></html>

@@ -171,9 +171,59 @@ async function checkOrganizer(browser){
   await offline.close();await p.close();
   console.log('组织者页　底稿、纯文本、通知、两种导出和离线接手均通过');
 }
+async function checkLive(browser){
+  const page=await openPage(browser,['活动包','组织者','现场带练.html']);
+  const over=[];
+  await page.clock.install();
+  await page.reload();
+  for(const [width,height] of [[320,660],[390,844],[960,540],[1024,768],[1152,648],[1280,720],[1366,768],[1440,900],[1536,864],[1920,1080]]){
+    await page.setViewportSize({width,height});
+    const list=await page.evaluate(()=>{
+      const result=[];
+      for (const mode of ['ask','relay']){
+        document.querySelector('#mode').value=mode;loadMode();
+        for(let i=0;i<8;i++){
+          step(i);
+          const record=state=>{
+            const x=document.documentElement.scrollWidth-innerWidth,y=document.documentElement.scrollHeight-innerHeight;
+            if(x>0||(innerWidth>=900&&y>1))result.push([mode,i,state,x,y])
+          };
+          record('start');
+          if(!document.querySelector('#timebox').hidden){remaining=0;renderTime();record('end')}
+        }
+      }
+      return result;
+    });
+    if(list.length)over.push([width,list]);
+  }
+  if(over.length)console.log('投屏溢出',JSON.stringify(over));
+  assert.equal(over.length,0);
+  await page.setViewportSize({width:1280,height:720});
+  await page.locator('nav button').nth(3).click();
+  await page.keyboard.press('t');
+  await page.clock.fastForward(12500);
+  assert.match(await page.locator('#clock').innerText(),/^00:4[78]$/);
+  await page.keyboard.press('t');const t=await page.locator('#clock').innerText();
+  await page.clock.fastForward(90000);assert.equal(await page.locator('#clock').innerText(),t);
+  await page.click('#start');await page.clock.fastForward(51000);
+  assert.equal(await page.locator('#clock').innerText(),'00:00');
+  assert.equal(await page.locator('nav [aria-current]').innerText(),'保留');
+  await page.click('#reset');assert.equal(await page.locator('#clock').innerText(),'01:00');
+  await page.keyboard.press('ArrowRight');
+  assert.equal(await page.locator('#clock').innerText(),'02:00');
+  await page.click('#start');await page.click('#next');
+  await page.clock.fastForward(7000);
+  assert.equal(await page.locator('#clock').innerText(),'03:00');
+  await page.selectOption('#mode','ask');
+  assert.equal(await page.locator('nav [aria-current]').innerText(),'等候');
+  await page.close();
+  console.log('投屏页　两套主题、八个环节、计时与切换通过');
+}
 run(async browser=>{
-  if(!process.argv.includes('--prep-only'))await checkStudent(browser);
-  await checkOrganizer(browser);
+  const only=process.argv.find(a=>a.endsWith('-only'));
+  if(!only||only==='--student-only')await checkStudent(browser);
+  if(!only||only==='--prep-only')await checkOrganizer(browser);
+  if(!only||only==='--live-only')await checkLive(browser);
   assert.deepEqual(issues,[]);
   console.log('离线检查完成，未访问外部地址。');
 }).catch(e=>{console.error(e);process.exitCode=1});

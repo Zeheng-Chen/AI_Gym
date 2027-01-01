@@ -51,6 +51,9 @@ def build():
     organizer = render("准备一期.html", STUDENT=template, PREP_JS=read("准备一期.js"),
                        PREP_CSS=read("准备一期.css"), RELAY_ART=art(True,"other"))
     write("组织者/准备一期.html", organizer)
+    live = render("现场带练.html", LIVE_JS=read("现场带练.js"), LIVE_CSS=read("现场带练.css"),
+                  RELAY_ART=art(True, "other"))
+    write("组织者/现场带练.html", live)
 
 
 if __name__ == "__main__":
