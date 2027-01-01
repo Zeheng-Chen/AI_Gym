@@ -152,6 +152,25 @@ async function checkOrganizer(browser){
   const doc=JSON.parse(draft.bytes.toString('utf8'));assert.deepEqual(doc.data,{mode:'relay',...data});
   await p.check('#ok');await p.click('#copy');
   assert((await p.evaluate(()=>window.testClipboard)).includes(data.entry));
+  await p.click('#art-tools summary');
+  await p.fill('#short','换个窗口，重做一次核对');
+  assert(await p.isDisabled('#make'));
+  await p.check('#ok');
+  async function imageTest(mode){
+    for(const [shape,w,h] of [['header',1600,520],['screen',1920,1080],['invite',1080,1440]]){
+      await p.selectOption('#shape',shape);
+      await p.waitForSelector('#custom:visible');
+      const art=await downloaded(p,'#png');
+      assert.equal(art.bytes.readUInt32BE(16),w);assert.equal(art.bytes.readUInt32BE(20),h);
+      assert(art.bytes.length>60000);fs.writeFileSync(target('tmp',mode+'-'+shape+'.png'),art.bytes);
+    }
+  }
+  await imageTest('relay');
+  await p.fill('#short','比较两处位置');
+  await p.fill('#topic','长标题测试'.repeat(14));await p.selectOption('#shape','header');
+  await p.waitForFunction(()=>document.getElementById('image-warning').textContent.includes('放不下'));
+  assert(await p.isDisabled('#png'));await p.fill('#topic',data.topic);
+  await p.fill('#short','换个窗口，重做一次核对');await p.check('#ok');
   const res=await downloaded(p,'#make'),txt=await downloaded(p,'#text');
   assert.equal(res.name,'AI-Gym练习场.html');
   const msg=txt.bytes.toString('utf8');
@@ -184,6 +203,8 @@ async function checkOrganizer(browser){
   await up(draft.bytes);await p.click('#recover');
   for(const [id,val] of Object.entries(data))assert.equal(await p.inputValue('#'+id),val);
   await p.check('input[value=ask]');
+  await p.fill('#short','先看窗口的最后一行');await p.check('#ok');
+  await imageTest('ask');
   await p.fill('#entry','');await p.fill('#material','');await p.fill('#example','');await p.fill('#setup','');await p.fill('#history','');
   await p.check('#ok');
   assert((await p.inputValue('#message')).includes('AI-Gym练习场.html'));

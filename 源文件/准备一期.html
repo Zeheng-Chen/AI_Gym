@@ -66,6 +66,19 @@
           <button class="linkbtn" id="text" disabled>另存纯文字</button>
         </div>
         <p class="note" id="tip">只把生成的学员页和获准的练习材料发给学员。不能分发 HTML 时，选“另存纯文字”。</p>
+        <details id="art-tools">
+          <summary>把本期标题做成配图</summary>
+          <p class="note">只带期次、标题和示范主题。标题太长时可以改成一句短标题，不影响正式题目。日期和入口随通知发。</p>
+          <label>配图短标题 <i>选填</i><input type="text" id="short" maxlength="28" placeholder="默认用本期题目"></label>
+          <label>选择尺寸<select id="shape">
+            <option value="header">通知头图　1600 × 520</option>
+            <option value="screen">等候屏　1920 × 1080</option>
+            <option value="invite">竖版邀请　1080 × 1440</option>
+          </select></label>
+          <canvas hidden id="custom" aria-label="本期活动配图预览"></canvas>
+          <p id="image-warning" class="note" role="status"></p>
+          <button class="btn small secondary" id="png" disabled>保存这张配图</button>
+        </details>
       </div>
     </aside>
   </div>
@@ -79,5 +92,6 @@
 <template id="other-art">{{RELAY_ART}}</template>
 <script type="application/json" id="student-source">{{STUDENT}}</script>
 <script>{{COMMON_JS}}
-{{PREP_JS}}</script>
+{{PREP_JS}}
+{{ART_JS}}</script>
 </body></html>

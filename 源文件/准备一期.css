@@ -34,6 +34,8 @@ summary{cursor:pointer;font-weight:bold}
 .preview .row{gap:14px}
 dialog{color:var(--ink);padding:32px;border-radius:16px;border:1px solid var(--ink);width:min(94vw,520px)}
 dialog::backdrop{background:#082f306b}
+#custom{display:block;width:100%;height:auto;border:1px solid var(--rule);margin-top:18px;border-radius:6px}
+#image-warning:not(:empty){color:#923313;margin-bottom:10px}
 #picked{margin:12px 0}dialog .row{margin-top:24px}
 @media(max-width:1000px){.panel{padding:19px}#work{gap:14px}.modes{grid-template-columns:1fr}.modes label{padding:11px 16px}.modes small{display:inline;margin-left:9px}}
 @media(max-width:770px){#work{display:block}aside{position:static}header .eyebrow{font-size:.75rem}.title{margin:24px 0}.local-help{padding:8px 10px 26px}header .shell{min-height:64px}}
