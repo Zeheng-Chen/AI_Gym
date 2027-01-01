@@ -1,0 +1,103 @@
+/* 所有折线、裁线和纸张尺寸均为实物毫米 */
+:root{font-size:4mm;background:white}
+body{margin:0}
+*{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.sheet{position:relative;break-after:page;break-inside:avoid;overflow:hidden}
+.sheet:last-child{break-after:auto}
+.sheet .brand{font-size:7mm}
+.a3{width:297mm;height:419.9mm;padding:16mm 19mm 15mm;background:var(--paper)}
+.a3.alt{background:#dff1e4}
+.a3 .brand{font-size:12mm}
+.a3 header,.sheethead,.markline,.rail,.pocket header,.ticket header,.fold-label,.tent header{display:flex;align-items:center;justify-content:space-between;gap:4mm}
+.a3 header{padding-bottom:8mm;border-bottom:.6mm solid var(--ink)}
+.a3 header>span{font-size:5.5mm;font-weight:750;display:flex;gap:4mm;align-items:center}
+.a3 .lanes{width:10mm;height:5mm}
+.a3 h1{font-size:30.8mm;line-height:1.15;margin:11mm 0 0;letter-spacing:-.058em}
+.a3 h1 em{color:var(--teal);font-style:normal}
+.a3 .illustration{position:absolute;right:9mm;bottom:72mm;width:230mm}
+.a3 .illustration svg,.wide figure svg,.message figure svg,.social figure svg{width:100%;height:auto}
+.a3 aside{display:block;position:absolute;left:20mm;top:151mm;width:69mm}
+.a3 aside b{display:inline-block;background:var(--lime);font-size:7.4mm;line-height:1.4;font-weight:900;padding:2mm 4mm;transform:rotate(-6deg);border:.7mm solid var(--ink);box-shadow:1mm 1mm 0 var(--ink);margin-bottom:9mm}
+.a3 aside p{font-size:6.3mm;line-height:1.62;font-weight:700}
+.a3 .poster-foot{position:absolute;bottom:14mm;left:18mm;right:18mm;background:var(--ink);color:white;border-radius:4mm;padding:8mm 10mm}
+.poster-foot .markline{justify-content:flex-start;font-size:5.5mm;font-weight:700;color:var(--lime)}
+.poster-foot p{font-size:9.2mm;font-weight:900;line-height:1.5;margin:3mm 0}
+.poster-foot small{font-size:5.6mm}
+.a4{width:210mm;height:296.9mm;color:var(--ink);font-size:4mm}
+.a4 .brand{font-size:6mm}
+.a4 .page-number{font:700 4mm/1 var(--mono)}
+.full{padding:13mm 14mm}
+.sheethead{padding-bottom:5mm;border-bottom:.35mm solid var(--ink);font-size:3.7mm;font-weight:700}
+.full h1{font-size:11mm;margin:7.5mm 0 4mm}
+.full .lead{font-size:4.3mm}
+.pagefoot{position:absolute;left:14mm;right:14mm;bottom:11mm;border-top:.4mm solid var(--ink);padding-top:4mm;display:flex;align-items:center;gap:5mm;font-weight:750;font-size:3.6mm}
+.pagefoot .checks{margin-left:auto}
+.floor{position:relative;border:.5mm solid var(--ink);border-radius:3mm;background:var(--paper);margin-top:7mm;height:81mm}
+.floor .screen,.floor .seat,.floor .wall,.floor .door,.floor .coach,.floor .way{position:absolute;display:grid;place-items:center;font-size:3.8mm;font-weight:700}
+.floor .screen{width:66mm;height:11mm;background:var(--ink);color:var(--lime);left:55mm;top:4mm;border-radius:1mm}
+.floor .seat{background:#e2ebe6;border:.32mm solid var(--teal);width:48mm;height:14mm;left:40mm;top:26mm}
+.floor .seat.r{left:102mm}.floor .seat.b{top:50mm}
+.floor .wall{right:3mm;top:14mm;width:12mm;height:52mm;writing-mode:vertical-rl;border:.4mm dashed var(--teal)}
+.floor .door{width:30mm;height:12mm;bottom:-.7mm;left:4mm;background:var(--lime);border:.35mm solid var(--ink)}
+.floor .coach{width:26mm;height:12mm;top:6mm;left:6mm;background:var(--hot);border:.4mm solid var(--ink)}
+.floor svg{position:absolute;top:20mm;left:6mm;width:37mm;height:46mm}
+.setup{margin:5mm 0 0}
+.setup>div{display:grid;grid-template-columns:32mm 1fr;gap:5mm;align-items:start;border-bottom:.3mm solid var(--rule);padding:3.5mm 0;font-size:3.95mm}
+.setup strong{font-size:4.3mm}
+.tent .face{height:105mm;width:100%;position:absolute;left:0;top:148.5mm;padding:10mm 14mm}
+.tent .front{top:43.5mm;transform:rotate(180deg)}
+.tent .front h2{font-size:14.7mm;line-height:1.16;margin-top:7mm}
+.tent .front figure{width:83mm;position:absolute;right:8mm;bottom:11mm}
+.tent .front h2 em{color:var(--teal);font-style:normal}
+.tent .front p{margin-top:6mm;font-size:4.6mm}
+.tent header{font-weight:750}
+.tent .back h2{font-size:9.6mm;margin:6mm 0}
+.tent .back p{font-size:5.35mm;margin-top:3.2mm}
+.tent .back strong{background:var(--lime);padding:0 1mm}
+.fold{position:absolute;width:100%;left:0;border-top:.3mm dashed #59706a}
+.fold i{background:#fff;position:absolute;left:3mm;font-size:3mm;font-style:normal;top:-2.7mm;padding:0 2mm}
+.fold-label{position:absolute;left:15mm;right:15mm;font-size:3.6mm;top:12mm}
+.fold-label.end{top:auto;bottom:11mm}
+.quads,.tickets{display:grid;grid-template-columns:repeat(2,1fr);grid-template-rows:repeat(2,1fr)}
+.quads:before,.tickets:before{content:"";position:absolute;top:0;bottom:0;left:50%;border-left:.32mm dashed #839891}
+.quads:after{content:"";position:absolute;top:50%;left:0;right:0;border-top:.32mm dashed #839891}
+.pocket{position:relative;padding:9.5mm 9mm 8mm}
+.pocket header,.ticket header{font-size:3.3mm;font-weight:700}
+.pocket .brand{font-size:5.3mm}
+.pocket h2{font-size:7.2mm;line-height:1.3;margin:5mm 0}
+.pocket .quote{padding:3.5mm;background:var(--sand);border-left:1.2mm solid var(--teal);font-size:4.15mm;font-weight:700}
+.pocket .tiny{font-size:3.75mm;margin-top:3.8mm}
+.pocket .tiny b,.pocket h2 em{color:var(--teal);font-style:normal}
+.pocket .write{font-size:3.7mm;position:absolute;bottom:10mm;left:9mm;right:9mm;border-bottom:.3mm solid var(--ink);padding-bottom:7mm;font-weight:650}
+.pocket .field{font-size:3.95mm;font-weight:650;border-bottom:.3mm solid var(--ink);padding:2.5mm 0 11.7mm}
+.pocket .byline{position:absolute;bottom:8.7mm;font-size:3.35mm;left:9mm;right:9mm;font-weight:600}
+.pocket .field strong{font-family:var(--mono);color:var(--teal);margin-right:2mm}
+.half{height:148.45mm;position:relative;padding:9.5mm 14mm}
+.half:first-child{border-bottom:.3mm dashed var(--muted)}
+.half h2{font-size:8.2mm;margin:5mm 0 3mm}
+.half p{font-size:4.05mm}
+.half .pair{display:grid;grid-template-columns:1.1fr 1fr;gap:7mm;margin:5mm 0}
+.pair>div{padding:4mm 5mm;border:.4mm solid;border-radius:2mm}
+.pair p{line-height:1.67;font-size:4.05mm}
+.pair .caption{font-weight:800;font-size:3.4mm;display:block;color:var(--teal);margin-bottom:1mm}
+.flip{position:absolute;bottom:9mm;left:14mm;right:14mm;transform:rotate(180deg);border-bottom:.4mm dotted var(--ink);padding-bottom:2mm;font-size:3.7mm}
+.tickets{grid-template-rows:repeat(4,1fr)}
+.ticket{padding:8.5mm 8.6mm;position:relative;font-size:3.7mm}
+.ticket:not(:nth-last-child(-n+2)){border-bottom:.3mm dashed var(--muted)}
+.ticket .brand{font-size:4.8mm}
+.ticket h3{font-size:4.65mm;margin:3mm 0 2mm}
+.ticket p{font-size:3.55mm;line-height:1.9}
+.ticket .fine{font-size:3.2mm;margin-top:1mm}
+.box{border:.3mm solid var(--ink);width:3.1mm;height:3.1mm;display:inline-block;vertical-align:-.25mm;margin-right:1mm}
+.wall .sample{margin:6mm 0 3mm;background:var(--paper);border:.42mm solid;padding:6mm}
+.wall .sample b{font-size:4.6mm;color:var(--teal)}
+.wall article{border-top:.5mm solid var(--ink);padding:5mm 0;display:grid;grid-template-columns:13mm 1fr;gap:5mm}
+.wall article>span{font:italic 900 7mm/1.2 var(--eng);color:var(--teal)}
+.wall article p{border-bottom:.25mm solid var(--rule);line-height:3.25;font-size:4.2mm}
+.wall .last{padding:4mm 0 0;font-weight:700}
+.coach .setup>div{grid-template-columns:31mm 1fr;gap:4mm}
+.coach .setup{margin:4mm 0}
+.coach .setup>div{font-size:4.1mm;padding:4mm 0}
+.coach .hook{border-left:1.3mm solid var(--teal);padding:4mm 6mm;margin-top:6mm;background:var(--paper);font-size:4.4mm}
+.coach .close{font-size:4.1mm;line-height:1.65;margin-top:5mm}
+@media screen{body{background:#d3dfdd}.sheet{margin:16px auto;background:white}.sheet.a3{background:var(--paper)}.sheet.alt{background:#dff1e4}}

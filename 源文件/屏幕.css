@@ -1,0 +1,48 @@
+*{box-sizing:border-box}
+body{width:max-content;margin:0;font-size:24px}
+.design{position:relative;overflow:hidden;background:var(--paper);isolation:isolate}
+.design.alt{background:#def1e4}
+.design header{display:flex;align-items:center;justify-content:space-between;font-weight:750}
+.design .brand{font-size:58px}
+.design h1{font-size:120px;line-height:1.18;letter-spacing:-.055em}
+.design h1 em{font-style:normal;color:var(--teal)}
+.design figure svg{width:100%}
+.design figure{position:absolute;z-index:-1}
+.design .lanes{width:68px;height:27px;background:repeating-linear-gradient(90deg,currentColor 0 13px,transparent 13px 22px)}
+.design .checks{width:64px;height:32px;background-size:32px 32px}
+.design .sticker{display:inline-block;padding:7px 22px;background:var(--lime);font-weight:850;line-height:1.45;font-size:34px;transform:rotate(-5deg);border:3px solid var(--ink);box-shadow:4px 4px var(--ink)}
+.wide{width:1920px;height:1080px;padding:78px 103px}
+.wide header{font-size:33px;padding-bottom:42px;border-bottom:2px solid var(--ink)}
+.wide h1{margin:140px 0 48px}
+.wide figure{right:42px;top:188px;width:914px}
+.wide .description{font-size:42px;line-height:1.45;font-weight:650;max-width:780px}
+.wide .cta{position:absolute;bottom:79px;display:flex;align-items:center;gap:24px;font-size:30px;font-weight:750}
+.wide .cta .lanes{color:var(--teal)}
+.wide .sticker{position:absolute;left:816px;top:219px}
+.social{width:1080px;height:1440px;padding:62px 75px}
+.social header{font-size:31px;padding-bottom:36px;border-bottom:2px solid var(--ink)}
+.social h1{margin-top:54px;font-size:112px}
+.social figure{right:36px;top:486px;width:810px}
+.social .sticker{position:absolute;top:676px;left:64px}
+.social .action{position:absolute;bottom:58px;left:74px;right:74px;background:var(--ink);color:white;border-radius:26px;padding:36px}
+.action p{font-size:41px;line-height:1.42;font-weight:850;margin-bottom:9px}
+.action span{font-size:28px;color:var(--lime)}
+.message{width:1600px;height:520px;padding:55px 78px}
+.message .brand{font-size:46px}
+.message .ribbon{display:flex;align-items:center;gap:28px;font-size:26px;font-weight:700}
+.message .ribbon .checks{height:24px;width:48px;background-size:24px 24px;color:var(--teal)}
+.message h1{font-size:94px;margin:49px 0 0}
+.message figure{width:560px;right:84px;top:20px}
+.message .sticker{position:absolute;left:730px;top:62px;font-size:26px}
+.message p{font-weight:650;font-size:28px;margin-top:32px}
+.message.alt h1{font-size:90px}
+.banner{width:1600px;height:524px;background:var(--ink);padding:63px 75px;color:var(--cream)}
+.banner .brand{font-size:56px;color:var(--lime)}
+.banner h1{font-size:88px;margin:45px 0 22px;line-height:1.25}
+.banner h1 em{color:var(--lime)}
+.banner figure{width:590px;height:590px;top:-32px;right:94px;background:var(--paper);border-radius:50%;display:flex;align-items:center;justify-content:center;transform:rotate(-3deg)}
+.banner figure svg{width:510px}
+.banner p{font-size:27px;color:#e3f0df;font-weight:650}
+.banner .eyebrow{font-size:24px}
+.banner .ribbon{display:flex;align-items:center;gap:36px}
+.banner .ribbon .checks{width:40px;height:20px;background-size:20px 20px;color:var(--lime)}
