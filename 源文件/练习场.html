@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+{{POLICY}}
+<title>AI Gym · 双周练习场</title>
+<style>{{COMMON_CSS}}
+{{LEARN_CSS}}</style>
+<noscript><style>button,.demo-base,.journal-right,.options{display:none!important}.starter{grid-template-columns:1fr}.journal{display:block}.demo-frame+noscript p{padding:16px 0}</style></noscript>
+</head>
+<body id="home">
+<a href="#main" class="skip">跳至练习</a>
+<header class="shell top">
+  <a class="brand" href="#home" aria-label="AI Gym 首页">{{LOGO}}<span>AI Gym</span></a>
+  <nav aria-label="页面导航"><a href="#practice">本期练习</a><a href="#ask">怎么问</a><a href="#resume">续做卡</a><a href="#help">找人帮忙</a></nav>
+</header>
+<main id="main">
+<section class="shell hero">
+  <div>
+    <div class="eyebrow"><i class="lanes"></i> 双周练习　/　零基础也能参加</div>
+    <h1>说不清哪里错了？<br><em>让 AI 来问你。</em></h1>
+    <p>把原来满意的对话留着。另开一个聊天，只要说出你看到的现象，就能开始。</p>
+    <div class="row"><a href="#demo" class="btn">试个 3 分钟示范 {{ARROW}}</a><a class="linkbtn" href="#practice">直接做本期练习</a></div>
+    <p class="note">示范离线可用，无需写代码，也不用上传文件。</p>
+  </div>
+  <div class="hero-art">{{TRACK}}</div>
+</section>
+<section class="shell starter">
+  <div class="eyebrow"><i class="checks"></i>先借你一句</div>
+  <p id="first">我不知道这叫什么。请先问我一个看着屏幕就能回答的问题，等我回答。先别改东西。</p>
+  <button class="btn lime small" data-copy="first">复制这句话</button>
+</section>
+<section id="demo" class="shell block">
+  <div class="section-intro">
+    <div><span class="eyebrow"><i class="lanes"></i>三分钟示范</span><h2>屏幕说“已保存”，文件却找不到。</h2></div>
+    <p class="note">下面是一段写好的模拟对话。<br>所有画面都是虚构的，不会读取你的电脑。</p>
+  </div>
+  <div class="demo-frame">
+    <div class="display">
+      <div class="app-window">
+        <div class="app-bar"><i></i><i></i><i></i><span>练习副本</span></div>
+        <div class="app-canvas" id="screen-0">
+          <span class="file-tag">运行记录</span>
+          <p>已处理 3 行</p>
+          <p>已保留原文件</p>
+          <strong>已保存到「结果」文件夹</strong>
+        </div>
+        <div class="app-canvas" id="screen-1" hidden>
+          <span class="file-tag">练习副本　/　结果</span>
+          <div class="file-row"><span>练习结果</span><small>刚刚更新</small></div>
+          <p class="sample">示例要求　共 3 行<br>最后一行　绿色</p>
+        </div>
+        <div class="app-canvas" id="screen-2" hidden>
+          <span class="file-tag">练习结果　/　预览</span>
+          <table aria-label="示例与实际内容"><thead><tr><th>行</th><th>示例</th><th>实际</th></tr></thead><tbody><tr><td>1</td><td>橙色</td><td>橙色</td></tr><tr><td>2</td><td>蓝色</td><td>蓝色</td></tr><tr><td>3</td><td>绿色</td><td>绿色</td></tr></tbody></table>
+        </div>
+      </div>
+      <div class="scene-label"><span>模拟画面</span><i class="checks"></i></div>
+    </div>
+    <div class="dialogue">
+      <section id="scene-0">
+        <span class="index">01 / 03　说出看见的事</span>
+        <blockquote id="example">刚才显示已保存，可我找不到文件。请先问我一个看屏幕就能回答的问题，等我回答。</blockquote>
+        <h3 tabindex="-1">AI 问你，最后一行写了什么？</h3>
+        <div class="options"><button data-go="1">已保存到「结果」文件夹 {{ARROW}}</button><button data-hint="0">我还是不知道看哪里</button></div>
+        <p class="hint" id="hint-0" hidden>看模拟画面中浅绿色的那一行。遇到不懂的词，也可以请 AI 指明窗口的哪个位置。</p>
+      </section>
+      <section id="scene-1" hidden>
+        <span class="index">02 / 03　找到检查的地方</span>
+        <p>你答出了第一个问题。顺着这条提示打开「结果」，找到了刚更新的文件。</p>
+        <h3 tabindex="-1">光看“刚刚更新”，够了吗？</h3>
+        <div class="options"><button data-hint="1">时间对了，我打算直接用</button><button data-go="2">还得打开，和示例比一比 {{ARROW}}</button></div>
+        <p class="hint" id="hint-1" hidden>时间能帮你找到文件。要确认内容，也可以问 AI “我应该挑哪一行跟示例比？”</p>
+      </section>
+      <section id="scene-2" hidden>
+        <span class="index">03 / 03　自己判断结果</span>
+        <p>现在，先看有几行，再把实际内容和示例一行行对照。</p>
+        <h3 tabindex="-1">你看到了什么？</h3>
+        <div class="options"><button data-go="3">三行都一样，最后一行是绿色 {{ARROW}}</button><button data-hint="2">这张表要怎么看？</button></div>
+        <p class="hint" id="hint-2" hidden>从左往右看，同一行的“示例”和“实际”应该相同。先从最下面一行试试。</p>
+      </section>
+      <section id="scene-3" hidden>
+        <span class="index">完成　/　把这次的方法带走</span>
+        <h3 tabindex="-1">说不出术语，也能查清楚。</h3>
+        <p>你找到了保存位置，又亲自确认了三行内容。下次把第一句换成你当时看到的现象。</p>
+        <blockquote id="takeaway">我只知道刚才发生了什么，说不清原因。请先问我一个看屏幕就能回答的问题，再告诉我一个不改文件的核对办法。</blockquote>
+        <div class="row"><button class="btn small" data-copy="takeaway">复制这句</button><a class="linkbtn" href="#practice">去做本期练习 {{ARROW}}</a></div>
+      </section>
+      <div class="demo-base"><button id="restart" hidden>重新看一遍</button><button data-copy="example" id="copy-example">复制示范里的完整问法</button></div>
+    </div>
+  </div>
+  <noscript><p>互动功能已关闭。找到“已保存到「结果」文件夹”，再打开结果对照示例。想复制提示词，可以选中文字后按 Ctrl + C。本期题目、链接和联系人请以活动通知为准。</p></noscript>
+</section>
+<section id="practice" class="band"><div class="shell block">
+  <div class="section-intro"><div><span class="eyebrow"><i class="lanes"></i><span id="period">本期练习</span></span><h2 id="topic">从本期通知拿到题目和材料。</h2></div><p class="note" id="intro">第一次参加或错过了上期，都可以直接开始。<br>只用获准的工具和练习副本。</p></div>
+  <div class="steps">
+    <article><span>01</span><h3>先看做完的样子</h3><p id="expected">先看题目给的示例结果，选一处你能自己核对的内容。把不能改的部分记下来。</p><div id="example-link"></div></article>
+    <article><span>02</span><h3>只在副本里试</h3><p>保留原文件。复制整个练习文件夹，先查清会读写哪里，再在副本上试一小步。</p><div id="material-link"></div></article>
+    <article><span>03</span><h3>自己核对一遍</h3><p id="verify">对照示例，再试一个容易出错的情况。只有两次都符合预期，才留下这一版。</p><a href="#resume">给下次留四行 {{ARROW}}</a></article>
+  </div>
+  <details id="environment"><summary>第一次来，怎样确认电脑能用？</summary><p>需要运行代码时，按首次培训指引重新打开 VS Code，找到练习文件夹，亲手做一次环境检查。检查没过或不知道怎么做，就联系环境负责人。无需自己重装软件。</p><p id="env-info"></p></details>
+  <div id="archive-link"></div>
+</div></section>
+<section id="ask" class="shell block">
+  <div class="section-intro"><div><span class="eyebrow"><i class="lanes"></i>遇到哪一步，就拿哪一句</span><h2>选一句，改成你的说法。</h2></div><p class="note">把【】换成你的情况。<br>涉及敏感信息时，用虚构例子描述。</p></div>
+  <div class="moves">{{MOVES}}</div>
+</section>
+<section id="resume" class="shell block compact">
+  <div class="journal">
+    <div class="journal-left">
+      <span class="eyebrow"><i class="lanes"></i>续做卡　/　自己留着</span>
+      <h2>明天不用翻聊天，<br>还能接着做吗？</h2>
+      <p>第一次做出好结果，或决定暂停时，再写这四行。写不全就留“待确认”。</p>
+      <details><summary>看看别人会怎么写</summary><p>① 找到练习结果，保留原件。<br>② 打开「练习副本」里的「结果」。<br>③ 三行已对照，没试过换一个例子。<br>④ 有用的话是“告诉我看哪里”。下次先读最后一行。</p></details>
+      <details><summary>让原聊天帮我起草</summary><p id="draft">请只按本次对话写四行。目标和限制、可用版本和操作、已验证和没试过的地方、有用的原话或卡点及下一步。只有我亲自确认过的才算已验证，不知道的写待确认。只给文字。</p><button class="btn small secondary" data-copy="draft">复制起草请求</button></details>
+      <p class="note">这里只写练习内容。页面不联网保存，刷新或关闭前请自行保存到获准位置。无需提交个人记录。</p>
+      <noscript><p>打开记事本，依次写下目标和限制、可用版本和步骤、核对结果、卡住的地方和下一步。</p></noscript>
+    </div>
+    <div class="journal-right">
+      <label>1　想得到什么？什么不能改？<textarea id="j1" rows="2" autocomplete="off" placeholder="先说目标和要保留的东西"></textarea></label>
+      <label>2　哪一份能用？下次从哪一步开始？<textarea id="j2" rows="2" autocomplete="off" placeholder="给自己能找回的名字，不填真实路径"></textarea></label>
+      <label>3　亲自核对过什么？还有什么没试？<textarea id="j3" rows="2" autocomplete="off" placeholder="分清实际结果和 AI 的建议"></textarea></label>
+      <label>4　哪句话有用，或卡在哪里？下次先做什么？<textarea id="j4" rows="2" autocomplete="off" placeholder="只留下一步需要知道的事"></textarea></label>
+      <div class="row"><button class="btn" id="save">保存为文本</button><button class="btn secondary" id="preview">先看续做卡</button></div>
+      <div id="journal-result" hidden><label>亲自核对后再复制。只在获准位置使用。<textarea rows="8" readonly id="journal-text"></textarea></label><button class="btn small" data-copy="journal-text">复制四行</button></div>
+    </div>
+  </div>
+</section>
+<section class="shell block help" id="help">
+  <div><span class="eyebrow"><i class="lanes"></i>随时可以找人</span><h2>找对人，也是一种进步。</h2>
+  <p id="support">看不懂题目或结果就找本期带练。环境检查没过就找环境负责人。联系方式见本期活动通知。</p>
+  <p><strong>涉及账号权限、安全提示、安装、客户系统或正式记录时，先停下。</strong>按公司流程找 IT 或对应负责人。不需要先问过 AI。</p>
+  </div>
+  <div class="request"><p id="request">我在【哪一步】想得到【结果】，实际看到【现象】。我试过【办法／还没试】，担心影响【内容】。能帮我确认下一步吗？</p>
+  <button class="btn small secondary" data-copy="request">复制求助句</button><p class="note">只描述练习现象。不要发整段对话、真实路径、账号或客户信息。</p></div>
+</section>
+</main>
+<footer><div class="shell"><a class="brand" href="#home">{{LOGO}}<span>AI Gym</span></a><span>每两周练一次，留下一句自己用得上的话。</span><a href="#home">回到开头 ↑</a></div></footer>
+<div role="status" id="toast"></div>
+<script type="application/json" id="issue">{}</script>
+<script>{{COMMON_JS}}
+{{LEARN_JS}}</script>
+</body></html>

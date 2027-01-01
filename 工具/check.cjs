@@ -1,0 +1,94 @@
+'use strict';
+const fs=require('node:fs');
+const assert=require('node:assert/strict');
+const {run,fileUrl,local,target}=require('./browser.cjs');
+const issues=[];
+const student=['活动包','学员','AI-Gym练习场.html'];
+const sizes=[[320,680],[390,844],[768,1024],[920,768],[1280,800],[1920,1080]];
+async function openPage(browser,file,width=1280,height=800,js=true){
+  const page=await browser.newPage({offline:true,javaScriptEnabled:js,viewport:{width,height}});
+  page.setDefaultTimeout(4500);
+  page.on('pageerror',e=>issues.push(String(e)));
+  page.on('request',r=>{if(!/^(file:|data:|blob:|about:)/.test(r.url()))issues.push(r.url())});
+  page.on('console',msg=>{if(msg.type()==='error')issues.push(msg.text())});
+  await page.addInitScript(()=>{
+    Object.defineProperty(navigator,'clipboard',{value:{writeText:async t=>{
+      if(innerWidth===320)throw Error('Mock clipboard denied');
+      window.testClipboard=t;
+    }}});
+  });
+  await page.goto(fileUrl(...file));
+  await page.evaluate(()=>document.fonts.ready);
+  return page;
+}
+async function layout(page){
+  const state=await page.evaluate(()=>{
+    const ids=[...document.querySelectorAll('[id]')].map(x=>x.id);
+    const anchors=[...document.querySelectorAll('a[href^="#"]')].map(x=>x.hash.slice(1));
+    return {overflow:document.documentElement.scrollWidth-innerWidth,
+      duplicates:ids.filter((x,i)=>ids.indexOf(x)!==i), broken:anchors.filter(id=>!ids.includes(id))}
+  });
+  assert.deepEqual(state,{overflow:0,duplicates:[],broken:[]});
+}
+async function downloaded(page,selector){
+  const [download]=await Promise.all([page.waitForEvent('download'),page.locator(selector).click()]);
+  assert.equal(await download.failure(),null);return {name:download.suggestedFilename(),bytes:fs.readFileSync(await download.path())};
+}
+async function checkStudent(browser){
+  for(const [w,h] of sizes){
+    const page=await openPage(browser,student,w,h);
+    await layout(page);
+    await page.locator('.hero a[href="#demo"]').click();
+    for(let i=0;i<3;i++){
+      const pane=page.locator('#scene-'+i);
+      assert(await pane.isVisible());
+      await pane.locator('[data-hint]').click();
+      assert(await pane.locator('.hint').isVisible());
+      await layout(page);
+      await pane.locator('[data-go]').click();
+    }
+    assert(await page.locator('#scene-3').isVisible());
+    await page.locator('#restart').click();
+    assert(await page.locator('#scene-0').isVisible());
+    assert(!await page.locator('#hint-0').isVisible());
+    await page.evaluate(()=>document.querySelectorAll('details').forEach(d=>d.open=true));
+    await layout(page);
+    assert.equal(await page.locator('.moves details').count(),6);
+    for(const btn of await page.locator('button[data-copy]:visible').all()){
+      const src=await btn.getAttribute('data-copy');
+      await btn.click();
+      const clipboard=await page.evaluate(()=>innerWidth===320?String(getSelection()):window.testClipboard);
+      assert.equal(clipboard,(await page.locator('#'+src).innerText()).trim(),src);
+    }
+    await page.locator('#preview').click();
+    assert.equal(await page.locator('#j1').evaluate(e=>e===document.activeElement),true);
+    const sentinel='私有草稿-离线-XY596';
+    await page.fill('#j1',sentinel+'\n保留原件');await page.fill('#j4','</textarea><b>纯文本</b>');
+    await page.click('#preview');assert(await page.locator('#journal-result').isVisible());
+    await page.fill('#j3','三行一致');assert(!await page.locator('#journal-result').isVisible());
+    const result=await downloaded(page,'#save');
+    assert.match(result.name,/^我的续做卡-\d{14}\.txt$/);
+    const rows=result.bytes.toString('utf8').trim().split('\r\n');
+    assert.equal(rows.length,4);assert(rows[0].includes(sentinel));
+    assert(rows[1].includes('待确认')&&rows[2].includes('三行一致')&&rows[3].endsWith('<b>纯文本</b>'));
+    assert.equal(await page.locator('#journal-text').inputValue(),rows.join('\n'));
+    await page.emulateMedia({media:'print'});
+    assert(!await page.locator('#j1').isVisible());
+    if(w===1280)await page.pdf({path:target('tmp','试印-学员.pdf'),format:'A4',margin:{top:'14mm',bottom:'14mm',left:'12mm',right:'12mm'}});
+    await page.emulateMedia({media:'screen'});
+    await page.reload();
+    assert.equal(await page.locator('#j1').inputValue(),'');
+    assert.equal(await page.evaluate(()=>[localStorage.length,sessionStorage.length].join(',')),'0,0');
+    await page.close();console.log('学员页',w,'通过');
+  }
+  const p=await openPage(browser,student,375,760,false);
+  await layout(p);
+  assert.equal(await p.locator('button:visible').count(),0);
+  assert((await p.locator('body').innerText()).includes('互动功能已关闭'));
+  await p.close();
+}
+run(async browser=>{
+  await checkStudent(browser);
+  assert.deepEqual(issues,[]);
+  console.log('离线检查完成，未访问外部地址。');
+}).catch(e=>{console.error(e);process.exitCode=1});

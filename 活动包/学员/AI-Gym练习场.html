@@ -1,0 +1,581 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; font-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
+<title>AI Gym · 双周练习场</title>
+<style>/* AI Gym · 无外部字体或图片依赖 */
+:root{
+ --ink:#082f30;--teal:#006858;--pine:#104a48;--mint:#c5eadb;--paper:#f8f7ef;--cream:#fffef7;
+ --lime:#d7f669;--hot:#ff7049;--rule:#b5cdc4;--muted:#405f59;--white:#fff;--sand:#f1f0e6;
+ --cn:"Noto Sans SC","Microsoft YaHei","PingFang SC","Heiti SC",system-ui,sans-serif;
+ --eng:"Arial Black","Arial",sans-serif;--mono:Consolas,"SFMono-Regular",monospace;
+ font:16px/1.65 var(--cn);color:var(--ink);background:var(--paper);font-synthesis:weight;
+}
+*{box-sizing:border-box}
+body,h1,h2,h3,p,ul,ol,blockquote,figure{margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+button,a{touch-action:manipulation}
+a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:1px}
+button{background:none;border:0;cursor:pointer;padding:0;text-align:inherit}
+button:disabled{cursor:default;opacity:.55}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid #0077ce;outline-offset:4px}
+svg{display:block;max-width:100%;overflow:visible}
+::selection{background:var(--lime);color:var(--ink)}
+h1,h2,h3{font-weight:900;letter-spacing:-.035em;line-height:1.2}
+p,blockquote{overflow-wrap:anywhere}
+.shell{width:min(1184px,90%);margin-inline:auto}
+.brand{white-space:nowrap;display:inline-flex;align-items:center;gap:.32em;text-decoration:none;font:900 30px/1 var(--eng);letter-spacing:-.066em}
+.brand svg{height:1.05em;width:1.36em}
+.brand span{transform:skewX(-10deg) translateY(-.035em)}
+.mono{font-family:var(--mono);letter-spacing:.06em}
+.eyebrow{display:flex;gap:10px;align-items:center;font-size:.85rem;font-weight:750;letter-spacing:.06em}
+.lanes{width:31px;height:14px;margin:0 2px;background:repeating-linear-gradient(90deg,currentColor 0 6px,transparent 6px 10px);transform:skewX(-24deg);display:inline-block;flex-shrink:0}
+.checks{display:inline-block;width:48px;height:16px;background:conic-gradient(currentColor 25%,transparent 0 50%,currentColor 0 75%,transparent 0);background-size:16px 16px}
+.btn,.linkbtn{display:inline-flex;flex-wrap:nowrap;gap:.6em;justify-content:center;align-items:center;text-decoration:none;line-height:1.35;font-weight:750;font-size:1rem;min-height:48px;padding:12px 20px;border-radius:8px;border:1.5px solid var(--ink);background:var(--ink);color:var(--white);transition:background .16s,transform .16s}
+.btn:not(:disabled):hover{background:var(--teal);transform:translateY(-2px)}
+.btn.secondary{color:var(--ink);background:transparent;border-color:#8faea5}
+.btn.secondary:hover{background:#e1ede4}
+.btn.lime{background:var(--lime);color:var(--ink);border-color:var(--lime)}
+.btn.lime:hover{background:#ecffa6}
+.btn.small{font-size:.9rem;padding:9px 14px;min-height:42px}
+.linkbtn{background:transparent;color:var(--ink);text-decoration:underline;text-underline-offset:.35em;border:0;padding-inline:2px}
+.linkbtn:hover{color:var(--teal)}
+.arrow{width:1.14em;height:1.14em;display:inline-block;flex-shrink:0}
+.row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.note{color:var(--muted);font-size:.92rem;line-height:1.72}
+.skip{position:fixed;left:1rem;z-index:20;background:white;padding:.5rem;top:-10rem}
+.skip:focus{top:1rem}
+[role=status]{overflow-wrap:anywhere}
+#toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);z-index:10;max-width:min(92%,600px);width:max-content;background:var(--ink);color:white;padding:12px 18px;border:1px solid white;border-radius:8px;box-shadow:0 5px 25px #082f3026;pointer-events:none}
+#toast:empty{display:none}
+label{font-size:.94rem;font-weight:700}
+textarea,input[type=text],input[type=url],select{display:block;border:1px solid #8caba2;background:white;border-radius:7px;font-weight:400;font-size:1rem;line-height:1.55;padding:12px;width:100%;margin:7px 0 0;min-width:0}
+textarea{resize:vertical;min-height:90px}
+textarea::placeholder,input::placeholder{color:#607972}
+@media(max-width:700px){.brand{font-size:24px}.btn{padding:12px 15px}.shell{width:91%}.row{gap:10px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+.top{display:flex;justify-content:space-between;align-items:center;gap:24px;min-height:84px;border-bottom:1px solid var(--rule)}
+nav{display:flex;gap:clamp(18px,3vw,46px);font-size:.97rem;font-weight:700}
+nav a{text-decoration:none;padding:12px 0}
+nav a:hover{color:var(--teal);text-decoration:underline}
+.hero{display:grid;grid-template-columns:54% 46%;align-items:center;padding:clamp(28px,3vw,54px) 0;position:relative}
+.hero>div:first-child{position:relative;z-index:1}
+.hero h1{font-size:clamp(34px,5vw,66px);margin:21px 0;letter-spacing:-.055em;line-height:1.23}
+.hero h1 em{font-style:normal;color:var(--teal)}
+.hero .eyebrow,.section-intro .eyebrow,.help .eyebrow{color:var(--teal)}
+.hero .row{gap:25px}
+.hero p:not(.note){max-width:24em;font-size:clamp(1rem,1.45vw,1.18rem);margin-bottom:26px}
+.hero .note{margin-top:14px;font-size:.86rem}
+.hero-art{width:104%;margin-left:-3%;position:relative}
+.hero-art svg{width:100%;height:auto}
+.starter{padding:26px 34px;display:grid;grid-template-columns:max-content 1fr max-content;align-items:center;gap:32px;background:var(--ink);color:white;border-radius:14px}
+.starter .eyebrow{color:var(--lime);font-size:1rem}
+.starter .checks{width:32px}
+.starter p{font-size:1.08rem;line-height:1.6;max-width:38em}
+.block{padding-block:76px}
+.section-intro,.demo-base,.scene-label,footer>div{display:flex;justify-content:space-between;gap:16px;align-items:center}
+.section-intro{margin-bottom:28px;align-items:flex-end}
+.section-intro>div{max-width:70%;min-width:0}
+.section-intro .note{max-width:365px}
+h2{font-size:clamp(28px,3.3vw,44px);line-height:1.32;margin-top:12px;overflow-wrap:anywhere}
+h3{font-size:1.38rem;line-height:1.45}
+h3:focus{outline:0}
+.demo-frame{display:grid;grid-template-columns:45% 55%;border:1.5px solid var(--ink);border-radius:18px;overflow:hidden;background:var(--cream)}
+.display{background-color:var(--mint);background-image:radial-gradient(#8fc6b4 1px,transparent 1.5px);background-size:18px 18px;padding:50px 14% 42px;display:flex;justify-content:center;flex-direction:column}
+.app-window{background:white;border:2px solid var(--ink);border-radius:11px;box-shadow:7px 8px var(--ink);overflow:hidden}
+.app-bar{background:var(--ink);padding:11px 16px;display:flex;align-items:center;gap:6px;color:white;font-size:.82rem}
+.app-bar i{background:var(--cream);height:9px;width:9px;border-radius:50%}
+.app-bar i:first-child{background:var(--hot)}.app-bar i:nth-child(2){background:var(--lime)}
+.app-bar span{margin-left:auto}
+.app-canvas{padding:28px 24px 30px;display:flex;flex-direction:column;gap:12px;min-height:232px;font-size:1.02rem}
+.file-tag{font-size:.88rem;font-weight:700;margin-bottom:5px;color:var(--muted)}
+.app-canvas strong{background:#dbf5cd;display:inline-block;padding:6px 10px;margin-inline:-10px}
+.file-row{display:flex;justify-content:space-between;align-items:center;border-block:1px solid var(--rule);padding:8px 0;gap:6px;font-weight:700}
+.file-row small{color:var(--teal)}.sample{font-size:.9rem}
+table{width:100%;text-align:left;border-collapse:collapse;font-size:.96rem}
+th,td{border-bottom:1px solid var(--rule);padding:4px 0}
+.scene-label{margin-top:26px;font-size:.85rem;font-weight:700}
+.dialogue{padding:40px min(4vw,56px) 32px;display:flex;flex-direction:column;justify-content:center;min-height:420px}
+.index{font-size:.88rem;font-weight:750;letter-spacing:.045em;color:var(--teal)}
+.dialogue blockquote,.dialogue p,.dialogue h3{margin:16px 0}
+.dialogue blockquote{border-left:4px solid var(--hot);padding-left:16px}
+.options{display:grid;gap:10px}
+.options button{background:#fff;border:1px solid #87aa9f;border-radius:8px;font-weight:600;padding:14px 18px;display:flex;align-items:center;justify-content:space-between}
+.options button:hover{border-color:var(--ink);background:#eaf9cf}
+.hint{padding:12px;color:var(--ink);background:#ecf8df;border-radius:8px;font-size:.95rem}
+.demo-base{margin-top:18px;flex-wrap:wrap;font-size:.9rem;color:var(--teal)}
+.demo-base button{text-decoration:underline;text-underline-offset:4px;font-weight:650}
+.band{background:var(--ink);color:var(--cream)}
+.band .eyebrow,.band a{color:var(--lime)}
+.band .note,.band p{color:#d6e8df}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:4%}
+.steps article{border-top:1px solid #5b8076;padding:24px 0 32px;min-width:0}
+.steps article>span{font:italic 900 38px/1 var(--eng);color:var(--lime);letter-spacing:-.05em}
+.steps h3,.steps p{margin:12px 0 0}
+.steps a,.band>div>div>a{display:inline-flex;gap:8px;align-items:center;font-weight:bold;margin:18px 0 0}
+details{border-top:1px solid var(--rule);padding:16px 0}
+details[open] summary{margin-bottom:12px}
+summary{display:flex;align-items:center;justify-content:space-between;gap:12px;font-weight:750;cursor:pointer;list-style:none}
+summary:after{content:"+";font:500 25px/1 Arial}
+details[open] summary:after{content:"−"}
+summary::-webkit-details-marker{display:none}
+.band details{border-color:#5b8076}
+.band #env-info:not(:empty){margin-top:10px;color:var(--lime)}
+.moves{display:grid;grid-template-columns:1fr 1fr;gap:0 44px}
+.moves details{border-color:#8aafa4;padding:20px 0;align-self:start}
+.moves summary{justify-content:start;font-size:1.16rem}
+.moves summary:after{margin-left:auto}
+.moves .mono{color:var(--teal);font-size:.95rem}
+.moves blockquote{padding:16px 18px;background:#fff;border-left:4px solid var(--teal);margin-bottom:14px}
+.moves .note{margin-top:12px}
+.compact{padding-top:0}
+.journal{display:grid;grid-template-columns:45% 55%;background:#e0eeda;border-radius:18px;padding:clamp(28px,4vw,58px)}
+.journal-left{padding-right:14%}
+.journal-left>p,.journal details p{margin:18px 0}
+.journal details{border-color:#94b8a8}
+.journal-left h2{font-size:clamp(26px,2.95vw,38px)}
+.journal-right{display:grid;gap:16px;min-width:0;align-content:start}
+.journal-right textarea{min-height:72px;padding:9px 12px}
+#journal-result button{margin-top:12px}
+.help{border-top:2px solid var(--ink);display:grid;grid-template-columns:1fr 1fr;gap:7%}
+.help p{margin:18px 0 0}
+.request{padding:24px 28px;background:var(--cream);border:1px solid var(--rule);border-radius:12px}
+.request p:first-child{margin:0 0 14px;font-weight:600}
+footer{background:var(--ink);color:white;padding:30px 0;font-size:.9rem}
+footer .brand{color:var(--lime);font-size:24px}
+@media(max-width:980px){
+ .hero .row{gap:16px}.hero p:not(.note){font-size:1rem;max-width:23em}
+ .hero .btn,.hero .linkbtn{font-size:.95rem}
+ .display{padding-inline:9%}
+ .dialogue{padding:28px}
+ .app-canvas{padding:20px}
+ .section-intro{align-items:flex-start;flex-direction:column}
+ .section-intro>div,.section-intro .note{max-width:100%}
+ .section-intro br{display:none}
+ .starter{padding:20px;gap:20px}
+ .starter .checks{display:none}
+ .starter p{font-size:1rem}
+ .journal-left{padding-right:9%}
+}
+@media(max-width:760px){
+ .block{padding-block:46px}.compact{padding-top:0}
+ .top{min-height:70px;gap:16px}nav{font-size:.86rem;gap:16px}
+ .hero{grid-template-columns:58% 42%;padding:35px 0}
+ .hero p:not(.note){margin-bottom:18px}
+ .hero h1{font-size:4.95vw;margin:14px 0}
+ .hero-art{width:114%;margin-left:-10%}
+ .hero .note{font-size:.82rem}
+ .starter{grid-template-columns:1fr auto;gap:10px 14px}
+ .starter .eyebrow{grid-column:1/-1}
+ .starter .checks{display:inline-block}
+ .demo-frame,.steps,.journal,.help,.moves{grid-template-columns:1fr;gap:0}
+ .display{padding:24px max(8%,(100% - 338px)/2)}
+ .app-canvas{min-height:0;gap:6px;padding:16px 20px 20px;font-size:.96rem}
+ .app-bar{padding:7px 15px}.scene-label{margin-top:16px}
+ .dialogue{padding:24px;min-height:0}
+ .steps article{padding:20px 0}
+ .steps h3{display:inline-block;margin:0 0 0 14px}
+ .steps article>span{font-size:26px}
+ .steps p,.steps a{margin-top:10px}
+ .journal{padding:22px}
+ .journal-left{padding-right:0}
+ .journal-left h2 br{display:none}
+ .help .request{margin-top:24px}
+ footer>div{flex-wrap:wrap}
+ footer>div>span{order:3;width:100%}
+}
+@media(max-width:600px){
+ .top{flex-wrap:wrap;padding-top:14px;gap:4px;border:0}.top .brand{margin:auto}
+ nav{width:100%;justify-content:space-between;gap:6px;border-bottom:1px solid var(--rule)}
+ .hero{display:flex;flex-direction:column;align-items:start;padding:28px 0 16px}
+ .hero h1{font-size:clamp(30px,9.7vw,49px)}
+ .hero .eyebrow{font-size:.79rem}
+ .hero-art{width:65%;max-width:295px;margin:16px auto 0}
+ .hero .row{gap:14px}
+ .starter{grid-template-columns:1fr;gap:12px}.starter button{justify-self:start}
+ .section-intro{gap:12px;margin-bottom:20px}h2{font-size:1.67rem}h3{font-size:1.21rem}
+ .dialogue{padding:19px}.moves summary{font-size:1rem}
+ .journal{padding:18px}.journal-left h2{font-size:1.45rem}
+ .request{padding:18px}
+}
+@media(max-width:360px){.hero .row{gap:7px}.hero .btn,.hero .linkbtn{font-size:.85rem}.hero .btn{padding:10px}.options button{padding:12px}.steps h3{font-size:1.1rem}}
+@media print{
+ :root{font-size:10pt;background:white}
+ .shell{width:100%}button,.hero-art,nav,#demo,footer,.hero .row,.journal-right,.eyebrow,#toast,.skip{display:none!important}
+ .hero,.journal,.block,.moves,.starter,.steps,.help,.section-intro,.top{display:block;padding:8pt 0;min-height:0;border:0;color:var(--ink);background:white}
+ .hero h1,h2,.journal-left h2{font-size:18pt;margin:4pt 0}.hero h1 br,.journal h2 br{display:none}
+ .hero p:not(.note),.section-intro>div{max-width:100%;margin:6pt 0}
+ .starter p,.band,.band p,.band a,.band .note,.steps article>span{color:var(--ink);background:white}
+ .moves details,details,.steps article,.request{break-inside:avoid;padding:8pt 0}summary:after{display:none}
+ .steps article>span{font-size:16pt}.steps h3{display:inline-block;margin:0 10pt}
+ .moves blockquote{margin:6pt 0;padding:6pt 10pt}.journal-left{padding:0}
+}</style>
+<noscript><style>button,.demo-base,.journal-right,.options{display:none!important}.starter{grid-template-columns:1fr}.journal{display:block}.demo-frame+noscript p{padding:16px 0}</style></noscript>
+</head>
+<body id="home">
+<a href="#main" class="skip">跳至练习</a>
+<header class="shell top">
+  <a class="brand" href="#home" aria-label="AI Gym 首页"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 62 48" fill="none" aria-hidden="true">
+<g transform="translate(9 0) skewX(-12)" fill="none" stroke="currentColor" stroke-width="5.5">
+<path d="M49 4H22a20 20 0 1 0 0 40h12l12-10V22H21"/>
+<path d="M49 13H22a11 11 0 0 0 0 22h9l7-5.5"/>
+</g>
+</svg><span>AI Gym</span></a>
+  <nav aria-label="页面导航"><a href="#practice">本期练习</a><a href="#ask">怎么问</a><a href="#resume">续做卡</a><a href="#help">找人帮忙</a></nav>
+</header>
+<main id="main">
+<section class="shell hero">
+  <div>
+    <div class="eyebrow"><i class="lanes"></i> 双周练习　/　零基础也能参加</div>
+    <h1>说不清哪里错了？<br><em>让 AI 来问你。</em></h1>
+    <p>把原来满意的对话留着。另开一个聊天，只要说出你看到的现象，就能开始。</p>
+    <div class="row"><a href="#demo" class="btn">试个 3 分钟示范 <svg class="arrow" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 12h17M13 5l7 7-7 7" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="linkbtn" href="#practice">直接做本期练习</a></div>
+    <p class="note">示范离线可用，无需写代码，也不用上传文件。</p>
+  </div>
+  <div class="hero-art"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 646" fill="none" role="img" aria-label="一枚橘色对话气泡穿着跑鞋，沿问号形跑道向前奔跑">
+<defs>
+  <pattern id="gridDots" width="19" height="19" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.65" fill="#529D8C"/></pattern>
+  <pattern id="check" width="24" height="24" patternUnits="userSpaceOnUse"><path fill="#0A3433" d="M0 0h12v12H0zM12 12h12v12H12z"/></pattern>
+  <path id="lane" d="M161 217C192 93 337 56 443 90C564 129 578 253 450 311C397 336 320 348 304 444"/>
+  <path id="gleam" d="M0-35Q4-4 30 0Q4 5 0 34Q-4 5-29 0Q-4-4 0-35Z"/>
+  <path id="balloon" d="M-80-66C-55-88 46-93 82-73C115-55 116 34 85 60C68 76 32 81-8 78L-59 107L-53 74C-91 68-105 52-106 15C-106-16-104-45-80-66Z"/>
+</defs>
+<!-- stadium -->
+<g transform="rotate(10 380 305)">
+ <path fill="url(#gridDots)" d="M48 70h300v192H48zM454 407h224v160H454z"/>
+</g>
+<g stroke="#0D3938" stroke-width="3.3" stroke-linecap="round">
+ <path d="M41 309l117-33m-95 50 44-12M554 94l110-32M598 101l48-14" stroke="#559B8C"/>
+ <path d="M139 432l-86 24m41-1-21 6m505 48 104-28m-77 40 37-10" stroke="#559B8C"/>
+</g>
+<g transform="rotate(-11 364 300)">
+ <!-- track depth and edge -->
+ <g stroke-linecap="butt">
+  <use href="#lane" transform="translate(1 24)" stroke="#082F30" stroke-width="139"/>
+  <use href="#lane" transform="translate(0 15)" stroke="#104A48" stroke-width="134"/>
+  <use href="#lane" stroke="#082F30" stroke-width="140"/>
+  <use href="#lane" stroke="#007565" stroke-width="131"/>
+  <use href="#lane" stroke="#FFFBEF" stroke-width="117"/>
+  <use href="#lane" stroke="#007565" stroke-width="111"/>
+  <use href="#lane" stroke="#B2DCD0" stroke-width="58"/>
+  <use href="#lane" stroke="#007565" stroke-width="53"/>
+  <use href="#lane" stroke="#B2DCD0" stroke-width="3" stroke-dasharray="21 15"/>
+  <g transform="translate(161 217) rotate(14)">
+    <path fill="#D7F669" stroke="#082F30" stroke-width="4" d="M-68-23H68V0H-68z"/>
+    <path fill="url(#check)" d="M-66-22H66V0H-66z"/>
+  </g>
+  <g fill="#D7F669" transform="translate(327 84) rotate(-5)"><path d="M-23-14-9 0l-14 14h12L3 0l-14-14zM-1-14 13 0-1 14h12L25 0 11-14z"/></g>
+  <g fill="#D7F669" transform="translate(490 170) rotate(63)"><path d="M-23-14-9 0l-14 14h12L3 0l-14-14zM-1-14 13 0-1 14h12L25 0 11-14z"/></g>
+  <g transform="translate(304 444) rotate(10)"><path fill="#D7F669" stroke="#082F30" stroke-width="4" d="M-68-24H68V0H-68z"/><path fill="url(#check)" d="M-66-22H66V0H-66z"/></g>
+ </g>
+ <ellipse cx="286" cy="552" rx="72" ry="57" fill="#082F30"/>
+ <ellipse cx="286" cy="537" rx="72" ry="57" stroke="#082F30" stroke-width="6" fill="#D7F669"/>
+ <ellipse cx="286" cy="537" rx="60" ry="46" stroke="#082F30" stroke-width="2.5"/>
+ <ellipse cx="286" cy="537" rx="42" ry="31" stroke="#082F30" stroke-width="2.5"/>
+ <path d="M272 520l31 17-31 17z" fill="#082F30"/>
+</g>
+<!-- flight lines -->
+<g fill="#FF6742" stroke="#082F30" stroke-width="4">
+ <use href="#gleam" transform="translate(74 141) scale(.83)"/>
+ <use href="#gleam" transform="translate(679 239) scale(.8)" fill="#D7F669"/>
+ <use href="#gleam" transform="translate(456 591) scale(.65)" fill="#D7F669"/>
+</g>
+<g stroke="#082F30" stroke-width="5" stroke-linecap="round">
+ <path d="M580 547l77-19m-47 29 45-11m-25 17 13-3M289 251l-58 14m44-29-80 20m29-22-14 3"/>
+ <g transform="translate(644 152) rotate(20)"><path d="M-14 0h28M0-14v28"/></g>
+ <g transform="translate(202 543) rotate(21)"><path d="M-10 0h20M0-10v20"/></g>
+</g>
+<!-- the messenger -->
+<g transform="translate(462 320) rotate(-11)" stroke="#082F30" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+ <ellipse rx="105" ry="13" cx="16" cy="229" fill="#082F30" stroke="none" transform="rotate(10 16 229)"/>
+ <!-- rear bent leg -->
+ <path d="M-4 39Q-77 174-214 88" stroke-width="34"/>
+ <path d="M-4 39Q-77 174-214 88" stroke-width="22" stroke="#F9F7EB"/>
+ <g transform="translate(-224 86) rotate(-69)">
+  <path d="M-22-20h47V0l32 16Q73 25 60 41l-81 1C-29 25-32 4-22-20Z" fill="#FF6845"/>
+  <path d="M-26 28q42 6 89 2l4 13h-91z" fill="#F9F7EB"/>
+  <path d="M26-1l-5 8M36 5l-5 8" stroke-width="4"/>
+  <path d="M-14 1H3l-4 11h-13z" stroke-width="3" fill="#D7F669"/>
+ </g>
+ <!-- far waving arm -->
+ <path d="M74 24Q133 101 160-1" stroke-width="29"/>
+ <path d="M74 24Q133 101 160-1" stroke-width="18" stroke="#FCFAF0"/>
+ <g transform="translate(166 -2) rotate(28)">
+  <path d="M-15 16c-18-1-31-20-25-29 4-6 13-6 18 1l-1-24c0-10 13-12 16-4 4-18 19-12 19-2 10-7 18 3 17 13 13-3 16 20 3 35-6 7-16 10-18 12Z" fill="#D7F669"/>
+  <path d="M-7-38v9m19-12v10m17 2-1 6m-51 11q14-1 20 8" stroke-width="4"/>
+  <path d="M-17 11l36 1v14h-36Z" fill="#FF6845"/>
+ </g>
+ <!-- near leg -->
+ <path d="M-6 43Q30 115 104 85L125 164" stroke-width="38"/>
+ <path d="M-6 43Q30 115 104 85L125 164" stroke-width="26" stroke="#F9F7EB"/>
+ <path d="M99 125l26-7m-23 17 26-7" stroke-width="4"/>
+ <g transform="translate(128 163) rotate(-15)">
+  <path d="M-24-20H21L32 1Q70-4 77 14Q83 28 49 35L-27 33Q-37 19-24-20Z" fill="#FF6845"/>
+  <path d="M-31 24Q37 30 77 15l1 14Q48 45-29 38Z" fill="#FDFAF0"/>
+  <path d="M37 2l-6 11M48 2l-5 8" stroke-width="4"/>
+  <path d="M-13-3 0 4l17-7-10 15-20-4Z" stroke-width="3" fill="#D7F669"/>
+ </g>
+ <use href="#balloon" x="-5" y="7" fill="#082F30"/>
+ <use href="#balloon" fill="#FF7049"/>
+ <path d="M-98 23Q-96 68-53 68Q-7 77 38 69" stroke="#D9462C" stroke-width="7"/>
+ <path d="M-79-38q8-18 25-19" stroke="#FFB99C" stroke-width="7"/>
+ <g stroke="none" fill="#082F30">
+  <ellipse cx="14" cy="-13" rx="8" ry="20"/><ellipse cx="60" cy="-13" rx="8" ry="20"/>
+ </g>
+ <path d="M12 20Q39 48 66 15"/>
+ <!-- headband -->
+ <path d="M-98-48Q-122-76-159-79Q-139-52-110-43Q-148-53-171-38Q-131-24-98-32Z" fill="#D7F669"/>
+ <path d="M-101-51Q-54-70 96-58L102-39Q-16-50-106-26Z" fill="#D7F669"/>
+ <!-- near arm and gloved hand -->
+ <path d="M-71 0Q-127-2-148 35" stroke-width="32"/>
+ <path d="M-71 0Q-127-2-148 35" stroke-width="20" stroke="#F9F7EB"/>
+ <g transform="translate(-156 45) rotate(-50)">
+  <path d="M-22-20Q-36-17-35 5C-35 16-23 27-14 23Q-5 30 2 23Q14 25 15 15Q25 17 27 7L21-14 7-23Z" fill="#D7F669"/>
+  <path d="M-14 22l2-10m14 11 1-11m12 3-2-9" stroke-width="3.5"/>
+  <path d="M-15-18Q4-27 12-5Q15 4 4 5L-7 0" fill="#D7F669" stroke-width="4"/>
+  <path fill="#FF6845" d="M-17-32H19v13H-17z"/>
+ </g>
+</g>
+</svg></div>
+</section>
+<section class="shell starter">
+  <div class="eyebrow"><i class="checks"></i>先借你一句</div>
+  <p id="first">我不知道这叫什么。请先问我一个看着屏幕就能回答的问题，等我回答。先别改东西。</p>
+  <button class="btn lime small" data-copy="first">复制这句话</button>
+</section>
+<section id="demo" class="shell block">
+  <div class="section-intro">
+    <div><span class="eyebrow"><i class="lanes"></i>三分钟示范</span><h2>屏幕说“已保存”，文件却找不到。</h2></div>
+    <p class="note">下面是一段写好的模拟对话。<br>所有画面都是虚构的，不会读取你的电脑。</p>
+  </div>
+  <div class="demo-frame">
+    <div class="display">
+      <div class="app-window">
+        <div class="app-bar"><i></i><i></i><i></i><span>练习副本</span></div>
+        <div class="app-canvas" id="screen-0">
+          <span class="file-tag">运行记录</span>
+          <p>已处理 3 行</p>
+          <p>已保留原文件</p>
+          <strong>已保存到「结果」文件夹</strong>
+        </div>
+        <div class="app-canvas" id="screen-1" hidden>
+          <span class="file-tag">练习副本　/　结果</span>
+          <div class="file-row"><span>练习结果</span><small>刚刚更新</small></div>
+          <p class="sample">示例要求　共 3 行<br>最后一行　绿色</p>
+        </div>
+        <div class="app-canvas" id="screen-2" hidden>
+          <span class="file-tag">练习结果　/　预览</span>
+          <table aria-label="示例与实际内容"><thead><tr><th>行</th><th>示例</th><th>实际</th></tr></thead><tbody><tr><td>1</td><td>橙色</td><td>橙色</td></tr><tr><td>2</td><td>蓝色</td><td>蓝色</td></tr><tr><td>3</td><td>绿色</td><td>绿色</td></tr></tbody></table>
+        </div>
+      </div>
+      <div class="scene-label"><span>模拟画面</span><i class="checks"></i></div>
+    </div>
+    <div class="dialogue">
+      <section id="scene-0">
+        <span class="index">01 / 03　说出看见的事</span>
+        <blockquote id="example">刚才显示已保存，可我找不到文件。请先问我一个看屏幕就能回答的问题，等我回答。</blockquote>
+        <h3 tabindex="-1">AI 问你，最后一行写了什么？</h3>
+        <div class="options"><button data-go="1">已保存到「结果」文件夹 <svg class="arrow" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 12h17M13 5l7 7-7 7" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button data-hint="0">我还是不知道看哪里</button></div>
+        <p class="hint" id="hint-0" hidden>看模拟画面中浅绿色的那一行。遇到不懂的词，也可以请 AI 指明窗口的哪个位置。</p>
+      </section>
+      <section id="scene-1" hidden>
+        <span class="index">02 / 03　找到检查的地方</span>
+        <p>你答出了第一个问题。顺着这条提示打开「结果」，找到了刚更新的文件。</p>
+        <h3 tabindex="-1">光看“刚刚更新”，够了吗？</h3>
+        <div class="options"><button data-hint="1">时间对了，我打算直接用</button><button data-go="2">还得打开，和示例比一比 <svg class="arrow" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 12h17M13 5l7 7-7 7" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+        <p class="hint" id="hint-1" hidden>时间能帮你找到文件。要确认内容，也可以问 AI “我应该挑哪一行跟示例比？”</p>
+      </section>
+      <section id="scene-2" hidden>
+        <span class="index">03 / 03　自己判断结果</span>
+        <p>现在，先看有几行，再把实际内容和示例一行行对照。</p>
+        <h3 tabindex="-1">你看到了什么？</h3>
+        <div class="options"><button data-go="3">三行都一样，最后一行是绿色 <svg class="arrow" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 12h17M13 5l7 7-7 7" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button data-hint="2">这张表要怎么看？</button></div>
+        <p class="hint" id="hint-2" hidden>从左往右看，同一行的“示例”和“实际”应该相同。先从最下面一行试试。</p>
+      </section>
+      <section id="scene-3" hidden>
+        <span class="index">完成　/　把这次的方法带走</span>
+        <h3 tabindex="-1">说不出术语，也能查清楚。</h3>
+        <p>你找到了保存位置，又亲自确认了三行内容。下次把第一句换成你当时看到的现象。</p>
+        <blockquote id="takeaway">我只知道刚才发生了什么，说不清原因。请先问我一个看屏幕就能回答的问题，再告诉我一个不改文件的核对办法。</blockquote>
+        <div class="row"><button class="btn small" data-copy="takeaway">复制这句</button><a class="linkbtn" href="#practice">去做本期练习 <svg class="arrow" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 12h17M13 5l7 7-7 7" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+      </section>
+      <div class="demo-base"><button id="restart" hidden>重新看一遍</button><button data-copy="example" id="copy-example">复制示范里的完整问法</button></div>
+    </div>
+  </div>
+  <noscript><p>互动功能已关闭。找到“已保存到「结果」文件夹”，再打开结果对照示例。想复制提示词，可以选中文字后按 Ctrl + C。本期题目、链接和联系人请以活动通知为准。</p></noscript>
+</section>
+<section id="practice" class="band"><div class="shell block">
+  <div class="section-intro"><div><span class="eyebrow"><i class="lanes"></i><span id="period">本期练习</span></span><h2 id="topic">从本期通知拿到题目和材料。</h2></div><p class="note" id="intro">第一次参加或错过了上期，都可以直接开始。<br>只用获准的工具和练习副本。</p></div>
+  <div class="steps">
+    <article><span>01</span><h3>先看做完的样子</h3><p id="expected">先看题目给的示例结果，选一处你能自己核对的内容。把不能改的部分记下来。</p><div id="example-link"></div></article>
+    <article><span>02</span><h3>只在副本里试</h3><p>保留原文件。复制整个练习文件夹，先查清会读写哪里，再在副本上试一小步。</p><div id="material-link"></div></article>
+    <article><span>03</span><h3>自己核对一遍</h3><p id="verify">对照示例，再试一个容易出错的情况。只有两次都符合预期，才留下这一版。</p><a href="#resume">给下次留四行 <svg class="arrow" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 12h17M13 5l7 7-7 7" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg></a></article>
+  </div>
+  <details id="environment"><summary>第一次来，怎样确认电脑能用？</summary><p>需要运行代码时，按首次培训指引重新打开 VS Code，找到练习文件夹，亲手做一次环境检查。检查没过或不知道怎么做，就联系环境负责人。无需自己重装软件。</p><p id="env-info"></p></details>
+  <div id="archive-link"></div>
+</div></section>
+<section id="ask" class="shell block">
+  <div class="section-intro"><div><span class="eyebrow"><i class="lanes"></i>遇到哪一步，就拿哪一句</span><h2>选一句，改成你的说法。</h2></div><p class="note">把【】换成你的情况。<br>涉及敏感信息时，用虚构例子描述。</p></div>
+  <div class="moves"><details open>
+<summary><span class="mono">01</span>我说不清哪里不对</summary>
+<blockquote id="move1">我刚才【做了什么】，看到【现象】。我不知道问题叫什么。一次问我一个看屏幕就能回答的问题，先别改任何东西。等我答完再继续。</blockquote>
+<button class="btn small secondary" data-copy="move1">复制这句</button>
+<p class="note">听不懂就试着改一句。“给我两种看得见的情况，也允许我回答都不像。”</p></details>
+<details>
+<summary><span class="mono">02</span>我第一次做，想知道先点哪里</summary>
+<blockquote id="move2">我有【练习材料】，想得到【结果】，请保留【不能改的内容】。我没写过代码。请先告诉我怎样判断做对了，再说第一步该点哪里、应该看到什么。</blockquote>
+<button class="btn small secondary" data-copy="move2">复制这句</button>
+<p class="note">先用一个小例子。自己想好结果，再和实际情况对照。</p></details>
+<details>
+<summary><span class="mono">03</span>这版挺好，我不敢再动</summary>
+<blockquote id="move3">【原来做对的部分】必须保留。我想试【一个变化】。请先告诉我怎么在自己的屏幕上核对读写位置，先别修改或运行。你不知道的地方就说不知道。</blockquote>
+<button class="btn small secondary" data-copy="move3">复制这句</button>
+<p class="note">保留原聊天，另开对话。复制整个练习文件夹，自己核对完整位置，不能只看末尾文件夹名。确认只影响副本后再动手。</p></details>
+<details>
+<summary><span class="mono">04</span>改完以后，怎么判断没改坏</summary>
+<blockquote id="move4">我只改了【一处】，预期【结果】，实际【现象】。请先帮我找一个小例子检查新变化，再提醒我复查以前做对的地方。不要替我断言已经通过。</blockquote>
+<button class="btn small secondary" data-copy="move4">复制这句</button>
+<p class="note">两次都符合预期再留下新版。结果不对时放下试改副本，回到原来核对过的那一份。</p></details>
+<details>
+<summary><span class="mono">05</span>我想换个聊天接着做</summary>
+<blockquote id="move5">请只看我提供的记录【贴允许分享的四行】。先复述不能改什么，再问一个最必要的问题。信息够了就给一个不改文件的检查动作和判断依据。涉及位置时教我自己核对，不索要路径。</blockquote>
+<button class="btn small secondary" data-copy="move5">复制这句</button>
+<p class="note">收起旧对话。能找到文件、接着做一步、自己判断对错吗？缺什么就补哪一句。</p></details>
+<details>
+<summary><span class="mono">06</span>我想把好方法带回工位</summary>
+<blockquote id="move6">请从这次练习中提取一句我下次可以再用的问法。写出什么时候有用、我实际检查过什么、什么时候该停下。原话和转述请分开，没有证据的写未验证。</blockquote>
+<button class="btn small secondary" data-copy="move6">复制这句</button>
+<p class="note">下次遇到第二个问题，先用模拟材料试一下。算上核对与维护的时间，省事吗？更喜欢原来的做法也可以。</p></details></div>
+</section>
+<section id="resume" class="shell block compact">
+  <div class="journal">
+    <div class="journal-left">
+      <span class="eyebrow"><i class="lanes"></i>续做卡　/　自己留着</span>
+      <h2>明天不用翻聊天，<br>还能接着做吗？</h2>
+      <p>第一次做出好结果，或决定暂停时，再写这四行。写不全就留“待确认”。</p>
+      <details><summary>看看别人会怎么写</summary><p>① 找到练习结果，保留原件。<br>② 打开「练习副本」里的「结果」。<br>③ 三行已对照，没试过换一个例子。<br>④ 有用的话是“告诉我看哪里”。下次先读最后一行。</p></details>
+      <details><summary>让原聊天帮我起草</summary><p id="draft">请只按本次对话写四行。目标和限制、可用版本和操作、已验证和没试过的地方、有用的原话或卡点及下一步。只有我亲自确认过的才算已验证，不知道的写待确认。只给文字。</p><button class="btn small secondary" data-copy="draft">复制起草请求</button></details>
+      <p class="note">这里只写练习内容。页面不联网保存，刷新或关闭前请自行保存到获准位置。无需提交个人记录。</p>
+      <noscript><p>打开记事本，依次写下目标和限制、可用版本和步骤、核对结果、卡住的地方和下一步。</p></noscript>
+    </div>
+    <div class="journal-right">
+      <label>1　想得到什么？什么不能改？<textarea id="j1" rows="2" autocomplete="off" placeholder="先说目标和要保留的东西"></textarea></label>
+      <label>2　哪一份能用？下次从哪一步开始？<textarea id="j2" rows="2" autocomplete="off" placeholder="给自己能找回的名字，不填真实路径"></textarea></label>
+      <label>3　亲自核对过什么？还有什么没试？<textarea id="j3" rows="2" autocomplete="off" placeholder="分清实际结果和 AI 的建议"></textarea></label>
+      <label>4　哪句话有用，或卡在哪里？下次先做什么？<textarea id="j4" rows="2" autocomplete="off" placeholder="只留下一步需要知道的事"></textarea></label>
+      <div class="row"><button class="btn" id="save">保存为文本</button><button class="btn secondary" id="preview">先看续做卡</button></div>
+      <div id="journal-result" hidden><label>亲自核对后再复制。只在获准位置使用。<textarea rows="8" readonly id="journal-text"></textarea></label><button class="btn small" data-copy="journal-text">复制四行</button></div>
+    </div>
+  </div>
+</section>
+<section class="shell block help" id="help">
+  <div><span class="eyebrow"><i class="lanes"></i>随时可以找人</span><h2>找对人，也是一种进步。</h2>
+  <p id="support">看不懂题目或结果就找本期带练。环境检查没过就找环境负责人。联系方式见本期活动通知。</p>
+  <p><strong>涉及账号权限、安全提示、安装、客户系统或正式记录时，先停下。</strong>按公司流程找 IT 或对应负责人。不需要先问过 AI。</p>
+  </div>
+  <div class="request"><p id="request">我在【哪一步】想得到【结果】，实际看到【现象】。我试过【办法／还没试】，担心影响【内容】。能帮我确认下一步吗？</p>
+  <button class="btn small secondary" data-copy="request">复制求助句</button><p class="note">只描述练习现象。不要发整段对话、真实路径、账号或客户信息。</p></div>
+</section>
+</main>
+<footer><div class="shell"><a class="brand" href="#home"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 62 48" fill="none" aria-hidden="true">
+<g transform="translate(9 0) skewX(-12)" fill="none" stroke="currentColor" stroke-width="5.5">
+<path d="M49 4H22a20 20 0 1 0 0 40h12l12-10V22H21"/>
+<path d="M49 13H22a11 11 0 0 0 0 22h9l7-5.5"/>
+</g>
+</svg><span>AI Gym</span></a><span>每两周练一次，留下一句自己用得上的话。</span><a href="#home">回到开头 ↑</a></div></footer>
+<div role="status" id="toast"></div>
+<script type="application/json" id="issue">{}</script>
+<script>'use strict';
+const one=(s,root=document)=>root.querySelector(s), all=(s,root=document)=>Array.from(root.querySelectorAll(s));
+let noticeTimer;
+function say(msg){
+  clearTimeout(noticeTimer);
+  one('#toast').textContent=msg;
+  noticeTimer=setTimeout(()=>one('#toast').textContent='',4500);
+}
+async function copyFrom(node){
+  const field=node.matches('textarea,input');
+  const text=(field?node.value:node.innerText).trim();
+  if(!text){say('先写下一句，再复制。');return}
+  try{await navigator.clipboard.writeText(text);say('已复制。粘贴前，请确认内容可以分享。')}
+  catch{
+    if(field){node.focus();node.select()}
+    else{const range=document.createRange();range.selectNodeContents(node);const sel=getSelection();sel.removeAllRanges();sel.addRange(range)}
+    say('文字已选中，请按 Ctrl + C 或长按复制。')
+  }
+}
+function download(name,text,type='text/plain'){
+  const blob=new Blob([type==='text/plain'?'\ufeff':'',text],{type:type+';charset=utf-8'});
+  const a=document.createElement('a');
+  const address=URL.createObjectURL(blob);
+  a.href=address;a.download=name;document.body.append(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(address),30000);
+}
+document.addEventListener('click',e=>{
+  const btn=e.target.closest('[data-copy]');
+  if(btn)copyFrom(document.getElementById(btn.dataset.copy));
+});
+const examples = all('.dialogue section');
+function setScene(n){
+  examples.forEach((s,i)=>s.hidden=i!==n);
+  all('.app-canvas').forEach((a,i)=>a.hidden=i!==Math.min(n,2));
+  all('.hint').forEach(h=>h.hidden=true);
+  one('#restart').hidden=n===0;one('#copy-example').hidden=n!==0;
+  one('h3',examples[n]).focus({preventScroll:true});
+  const area=one('.demo-frame');
+  const top=area.getBoundingClientRect().top;
+  if(top<0 || area.getBoundingClientRect().bottom>innerHeight)area.scrollIntoView({block:'start'});
+}
+all('[data-go]').forEach(b=>b.onclick=()=>setScene(+b.dataset.go));
+all('[data-hint]').forEach(b=>b.onclick=()=>{
+  const el=one('#hint-'+b.dataset.hint);el.hidden=false;
+  el.setAttribute('tabindex','-1');el.focus({preventScroll:true});el.scrollIntoView({block:'nearest'});
+});
+one('#restart').onclick=()=>setScene(0);
+const journal=all('.journal-right label textarea:not([readonly])');
+const labels=['目标和限制','可用版本和步骤','亲自核对和未验证','卡点或有用的话及下一步'];
+function getNote(){
+  return journal.map((q,i)=>(i+1)+'　'+labels[i]+'｜'+(q.value.trim().replace(/[\r\n]+/g,'　')||'待确认')).join('\n')
+}
+function showNote(){
+  if(journal.every(q=>!q.value.trim())){journal[0].focus();say('先写下你想做的事，其他几行可以稍后再补。');return false}
+  one('#journal-text').value=getNote();
+  one('#journal-result').hidden=false;
+  return true
+}
+journal.forEach(el=>el.addEventListener('input',()=>{one('#journal-result').hidden=true;one('#journal-text').value=''}));
+one('#preview').onclick=()=>{if(showNote())one('#journal-result').scrollIntoView({block:'nearest'})};
+one('#save').onclick=()=>{
+  if(!showNote())return;
+  const now=new Date();
+  const when=[now.getFullYear(),now.getMonth()+1,now.getDate(),now.getHours(),now.getMinutes(),now.getSeconds()].map(x=>String(x).padStart(2,'0')).join('');
+  download('我的续做卡-'+when+'.txt',getNote().replaceAll('\n','\r\n')+'\r\n');
+  say('请确认文件已保存。如果浏览器阻止下载，可以复制四行到记事本。');
+};
+function configure(data){
+  const put=(sel,val)=>{if(val)one(sel).textContent=val};
+  const addLink=(sel,name,where)=>{
+    if(!where)return;
+    let url;try{url=new URL(where)}catch{return}
+    if(url.protocol!=='https:'||url.username||url.password)return;
+    const a=document.createElement('a');a.href=url.href;a.textContent=name+' ↗';a.target='_blank';a.rel='noopener noreferrer';a.title=url.hostname;
+    one(sel).append(a)
+  };
+  put('#period',data.period);put('#topic',data.topic);put('#expected',data.expected);put('#verify',data.verify);
+  put('#intro',data.when);put('#env-info',data.env);put('#support',data.support);
+  addLink('#material-link','拿本期材料',data.material);
+  addLink('#example-link','查看示例',data.example);
+  addLink('#archive-link','找往期练习',data.history);
+  addLink('#environment','环境检查指引',data.setup);
+  if(data.topic)document.title='AI Gym · '+data.topic;
+}
+configure(JSON.parse(one('#issue').textContent));
+let beforePrint;
+window.addEventListener('beforeprint',()=>{
+  beforePrint=all('details').map(d=>d.open);all('details').forEach(d=>d.open=true)
+});
+window.addEventListener('afterprint',()=>{if(beforePrint)all('details').forEach((d,i)=>d.open=beforePrint[i])});</script>
+</body></html>

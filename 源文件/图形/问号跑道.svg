@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 646" fill="none" role="img" aria-label="一枚橘色对话气泡穿着跑鞋，沿问号形跑道向前奔跑">
+<defs>
+  <pattern id="gridDots" width="19" height="19" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.65" fill="#529D8C"/></pattern>
+  <pattern id="check" width="24" height="24" patternUnits="userSpaceOnUse"><path fill="#0A3433" d="M0 0h12v12H0zM12 12h12v12H12z"/></pattern>
+  <path id="lane" d="M161 217C192 93 337 56 443 90C564 129 578 253 450 311C397 336 320 348 304 444"/>
+  <path id="gleam" d="M0-35Q4-4 30 0Q4 5 0 34Q-4 5-29 0Q-4-4 0-35Z"/>
+  <path id="balloon" d="M-80-66C-55-88 46-93 82-73C115-55 116 34 85 60C68 76 32 81-8 78L-59 107L-53 74C-91 68-105 52-106 15C-106-16-104-45-80-66Z"/>
+</defs>
+<!-- stadium -->
+<g transform="rotate(10 380 305)">
+ <path fill="url(#gridDots)" d="M48 70h300v192H48zM454 407h224v160H454z"/>
+</g>
+<g stroke="#0D3938" stroke-width="3.3" stroke-linecap="round">
+ <path d="M41 309l117-33m-95 50 44-12M554 94l110-32M598 101l48-14" stroke="#559B8C"/>
+ <path d="M139 432l-86 24m41-1-21 6m505 48 104-28m-77 40 37-10" stroke="#559B8C"/>
+</g>
+<g transform="rotate(-11 364 300)">
+ <!-- track depth and edge -->
+ <g stroke-linecap="butt">
+  <use href="#lane" transform="translate(1 24)" stroke="#082F30" stroke-width="139"/>
+  <use href="#lane" transform="translate(0 15)" stroke="#104A48" stroke-width="134"/>
+  <use href="#lane" stroke="#082F30" stroke-width="140"/>
+  <use href="#lane" stroke="#007565" stroke-width="131"/>
+  <use href="#lane" stroke="#FFFBEF" stroke-width="117"/>
+  <use href="#lane" stroke="#007565" stroke-width="111"/>
+  <use href="#lane" stroke="#B2DCD0" stroke-width="58"/>
+  <use href="#lane" stroke="#007565" stroke-width="53"/>
+  <use href="#lane" stroke="#B2DCD0" stroke-width="3" stroke-dasharray="21 15"/>
+  <g transform="translate(161 217) rotate(14)">
+    <path fill="#D7F669" stroke="#082F30" stroke-width="4" d="M-68-23H68V0H-68z"/>
+    <path fill="url(#check)" d="M-66-22H66V0H-66z"/>
+  </g>
+  <g fill="#D7F669" transform="translate(327 84) rotate(-5)"><path d="M-23-14-9 0l-14 14h12L3 0l-14-14zM-1-14 13 0-1 14h12L25 0 11-14z"/></g>
+  <g fill="#D7F669" transform="translate(490 170) rotate(63)"><path d="M-23-14-9 0l-14 14h12L3 0l-14-14zM-1-14 13 0-1 14h12L25 0 11-14z"/></g>
+  <g transform="translate(304 444) rotate(10)"><path fill="#D7F669" stroke="#082F30" stroke-width="4" d="M-68-24H68V0H-68z"/><path fill="url(#check)" d="M-66-22H66V0H-66z"/></g>
+ </g>
+ <ellipse cx="286" cy="552" rx="72" ry="57" fill="#082F30"/>
+ <ellipse cx="286" cy="537" rx="72" ry="57" stroke="#082F30" stroke-width="6" fill="#D7F669"/>
+ <ellipse cx="286" cy="537" rx="60" ry="46" stroke="#082F30" stroke-width="2.5"/>
+ <ellipse cx="286" cy="537" rx="42" ry="31" stroke="#082F30" stroke-width="2.5"/>
+ <path d="M272 520l31 17-31 17z" fill="#082F30"/>
+</g>
+<!-- flight lines -->
+<g fill="#FF6742" stroke="#082F30" stroke-width="4">
+ <use href="#gleam" transform="translate(74 141) scale(.83)"/>
+ <use href="#gleam" transform="translate(679 239) scale(.8)" fill="#D7F669"/>
+ <use href="#gleam" transform="translate(456 591) scale(.65)" fill="#D7F669"/>
+</g>
+<g stroke="#082F30" stroke-width="5" stroke-linecap="round">
+ <path d="M580 547l77-19m-47 29 45-11m-25 17 13-3M289 251l-58 14m44-29-80 20m29-22-14 3"/>
+ <g transform="translate(644 152) rotate(20)"><path d="M-14 0h28M0-14v28"/></g>
+ <g transform="translate(202 543) rotate(21)"><path d="M-10 0h20M0-10v20"/></g>
+</g>
+<!-- the messenger -->
+<g transform="translate(462 320) rotate(-11)" stroke="#082F30" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+ <ellipse rx="105" ry="13" cx="16" cy="229" fill="#082F30" stroke="none" transform="rotate(10 16 229)"/>
+ <!-- rear bent leg -->
+ <path d="M-4 39Q-77 174-214 88" stroke-width="34"/>
+ <path d="M-4 39Q-77 174-214 88" stroke-width="22" stroke="#F9F7EB"/>
+ <g transform="translate(-224 86) rotate(-69)">
+  <path d="M-22-20h47V0l32 16Q73 25 60 41l-81 1C-29 25-32 4-22-20Z" fill="#FF6845"/>
+  <path d="M-26 28q42 6 89 2l4 13h-91z" fill="#F9F7EB"/>
+  <path d="M26-1l-5 8M36 5l-5 8" stroke-width="4"/>
+  <path d="M-14 1H3l-4 11h-13z" stroke-width="3" fill="#D7F669"/>
+ </g>
+ <!-- far waving arm -->
+ <path d="M74 24Q133 101 160-1" stroke-width="29"/>
+ <path d="M74 24Q133 101 160-1" stroke-width="18" stroke="#FCFAF0"/>
+ <g transform="translate(166 -2) rotate(28)">
+  <path d="M-15 16c-18-1-31-20-25-29 4-6 13-6 18 1l-1-24c0-10 13-12 16-4 4-18 19-12 19-2 10-7 18 3 17 13 13-3 16 20 3 35-6 7-16 10-18 12Z" fill="#D7F669"/>
+  <path d="M-7-38v9m19-12v10m17 2-1 6m-51 11q14-1 20 8" stroke-width="4"/>
+  <path d="M-17 11l36 1v14h-36Z" fill="#FF6845"/>
+ </g>
+ <!-- near leg -->
+ <path d="M-6 43Q30 115 104 85L125 164" stroke-width="38"/>
+ <path d="M-6 43Q30 115 104 85L125 164" stroke-width="26" stroke="#F9F7EB"/>
+ <path d="M99 125l26-7m-23 17 26-7" stroke-width="4"/>
+ <g transform="translate(128 163) rotate(-15)">
+  <path d="M-24-20H21L32 1Q70-4 77 14Q83 28 49 35L-27 33Q-37 19-24-20Z" fill="#FF6845"/>
+  <path d="M-31 24Q37 30 77 15l1 14Q48 45-29 38Z" fill="#FDFAF0"/>
+  <path d="M37 2l-6 11M48 2l-5 8" stroke-width="4"/>
+  <path d="M-13-3 0 4l17-7-10 15-20-4Z" stroke-width="3" fill="#D7F669"/>
+ </g>
+ <use href="#balloon" x="-5" y="7" fill="#082F30"/>
+ <use href="#balloon" fill="#FF7049"/>
+ <path d="M-98 23Q-96 68-53 68Q-7 77 38 69" stroke="#D9462C" stroke-width="7"/>
+ <path d="M-79-38q8-18 25-19" stroke="#FFB99C" stroke-width="7"/>
+ <g stroke="none" fill="#082F30">
+  <ellipse cx="14" cy="-13" rx="8" ry="20"/><ellipse cx="60" cy="-13" rx="8" ry="20"/>
+ </g>
+ <path d="M12 20Q39 48 66 15"/>
+ <!-- headband -->
+ <path d="M-98-48Q-122-76-159-79Q-139-52-110-43Q-148-53-171-38Q-131-24-98-32Z" fill="#D7F669"/>
+ <path d="M-101-51Q-54-70 96-58L102-39Q-16-50-106-26Z" fill="#D7F669"/>
+ <!-- near arm and gloved hand -->
+ <path d="M-71 0Q-127-2-148 35" stroke-width="32"/>
+ <path d="M-71 0Q-127-2-148 35" stroke-width="20" stroke="#F9F7EB"/>
+ <g transform="translate(-156 45) rotate(-50)">
+  <path d="M-22-20Q-36-17-35 5C-35 16-23 27-14 23Q-5 30 2 23Q14 25 15 15Q25 17 27 7L21-14 7-23Z" fill="#D7F669"/>
+  <path d="M-14 22l2-10m14 11 1-11m12 3-2-9" stroke-width="3.5"/>
+  <path d="M-15-18Q4-27 12-5Q15 4 4 5L-7 0" fill="#D7F669" stroke-width="4"/>
+  <path fill="#FF6845" d="M-17-32H19v13H-17z"/>
+ </g>
+</g>
+</svg>
