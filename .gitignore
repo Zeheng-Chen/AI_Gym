@@ -1,0 +1,36 @@
+# Only reviewed, reusable materials belong in this repository.
+/*
+!/.gitignore
+!/.gitattributes
+!/README.md
+!/AI-Gym-双周活动方案.md
+!/试行包/
+!/工作组/
+!/活动包/
+!/设计/
+!/运营/
+!/源文件/
+!/工具/
+!/预览/
+!/下载/
+
+# Personal handovers, feedback, drafts and credentials always stay local.
+*Handover*
+*.local.*
+.env*
+*.pem
+*.key
+*.pfx
+*.log
+*.tmp
+*.bak
+~$*
+Thumbs.db
+.DS_Store
+__pycache__/
+node_modules/
+个人记录/
+反馈原文/
+真实数据/
+*.zip
+!/下载/AI-Gym-*.zip

@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI Gym · 下一步怎么问？</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f6f6;color:#152e38;font:16px/1.72 "Microsoft YaHei",system-ui,sans-serif}
+main{max-width:1080px;margin:auto;padding:0 32px 28px}
+header,footer,.tools,.line{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{padding:22px 0;border-bottom:1px solid #c6d5d8;font-size:14px}
+.brand{font:bold 23px Arial;color:#10404d;display:flex;align-items:center;gap:10px}
+.mark{width:32px;height:26px;background:repeating-linear-gradient(90deg,#007868 0 7px,transparent 7px 11px);transform:skew(-16deg)}
+h1,h2,p,blockquote{margin:0}h1{font-size:clamp(30px,4.3vw,46px);line-height:1.3;letter-spacing:-1px;margin:30px 0 8px}h2{font-size:23px;line-height:1.45}
+.intro,footer,small{color:#43606a}.layout{display:grid;grid-template-columns:246px 1fr;gap:22px;margin:26px 0 18px}
+nav{display:flex;flex-direction:column;gap:8px}a{color:#006653;text-underline-offset:4px;font-weight:600}
+nav a{padding:13px 15px;display:flex;gap:13px;align-items:center;text-decoration:none;border-radius:8px;background:#fff;border:1px solid #d6e0e2;color:#1e4350}
+nav b{font:600 14px Arial;opacity:.8}nav a:hover{border-color:#007966}nav a[aria-current]{background:#10404d;color:white;border-color:#10404d}
+section{background:white;border:1px solid #d6e0e2;border-radius:12px;padding:26px 30px;margin-bottom:12px}
+.js section{margin:0}section p{margin-top:12px}
+blockquote{background:#e9f6f1;padding:17px 20px;border-left:4px solid #007965;margin:18px 0 12px;font-size:17px;color:#0d423c}
+button{border:0;background:#006a58;border-radius:6px;font:inherit;font-size:15px;font-weight:bold;cursor:pointer;padding:8px 16px;color:white}
+button:hover{background:#004e43}button:focus-visible,a:focus-visible{outline:3px solid #da7200;outline-offset:3px}
+.tools{justify-content:flex-start;color:#39605d;font-size:14px}.tag{font-size:13px;font-weight:bold;color:#006756;letter-spacing:1px;display:block;margin-bottom:6px}
+aside{border-top:1px solid #c6d5d8;padding:16px 0 18px;font-size:15px;color:#364d55}
+aside strong{color:#924015;margin-right:10px}footer{font-size:14px}.links{display:flex;gap:20px;flex-wrap:wrap}
+@media(max-width:760px){main{padding:0 16px 24px}.layout{display:block;margin:18px 0}nav{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:12px}nav a{font-size:14px;padding:11px 9px;gap:5px}nav b{display:none}section{padding:20px 17px}h2{font-size:20px}blockquote{font-size:16px;padding:13px}h1{margin-top:20px}}
+@media print{body{background:white;font-size:10pt}main{padding:0}header,h1,footer{margin:0;padding:3pt 0}h1{font-size:17pt}.layout{display:block;margin:5pt 0}nav,.tools{display:none}section,section[hidden]{display:block;break-inside:avoid;margin:4pt 0;padding:8pt}section p,blockquote{margin:4pt 0}blockquote{font-size:10pt;padding:4pt 8pt}h2{font-size:12pt}.tag{font-size:9pt;margin:0}aside{font-size:10pt}}
+</style>
+</head>
+<body>
+<main>
+<header><span class="brand"><span class="mark" aria-hidden="true"></span>AI Gym</span><span>质量部　/　双周练习随身卡</span></header>
+<h1>下一步，怎么问？</h1>
+<p class="intro">选一句最像你现在的想法。把绿框里的话复制到公司允许的 AI 对话中，换掉【】里的内容。</p>
+<div class="layout">
+<nav aria-label="我现在的情况">
+<a href="#start"><b>01</b>我第一次做</a>
+<a href="#stuck"><b>02</b>我说不清哪里不对</a>
+<a href="#protect"><b>03</b>我怕改坏了</a>
+<a href="#save"><b>04</b>我想留住好方法</a>
+<a href="#resume"><b>05</b>我想换个聊天继续</a>
+<a href="#help"><b>06</b>我想找人帮忙</a>
+</nav>
+<div id="answers" aria-live="polite">
+<section id="start">
+<span class="tag">01　先看一个例子</span>
+<h2>做完以后，应该看到什么？</h2>
+<p>打开本期通知中的练习材料和示例结果。把原件留好，复制整个练习文件夹，在副本里选一个自己能看懂的小例子。</p>
+<blockquote>我没写过代码。我有【练习材料】，想得到【结果】，不能改动【内容】。请先帮我说清楚怎么判断做对了。缺信息时一次只问一件事。然后只说第一步该点哪里、应该看到什么。</blockquote>
+<p>自己先想好答案，再和实际结果比。第一次用电脑做练习，先按通知做环境检查。找不到入口或检查没通过，就联系环境负责人。</p>
+</section>
+<section id="stuck">
+<span class="tag">02　让 AI 先问你</span>
+<h2>连问题叫什么都不知道，也可以问。</h2>
+<p>保留原聊天，另开一个对话。你只需要说刚才看到了什么。哪怕只知道“点了以后没动静”，也够开始了。</p>
+<blockquote>我刚才【做了什么】，看到【现象】。我不知道这叫什么，也不知道该问什么。请先问我一个看屏幕就能回答的问题，等我回答。先别改东西，也别给代码。</blockquote>
+<p><strong>还是答不上来？</strong> 直接说“我不懂这个词。请告诉我看哪里，给两个可能看到的样子，也允许我说都不像。”</p>
+<p>例如，窗口写着“已保存”，桌面却没有文件。可以先问“从哪里能看出存到了哪儿？”找到文件后还要打开，对照示例。</p>
+</section>
+<section id="protect">
+<span class="tag">03　先保留能用的那份</span>
+<h2>留着原聊天，也留着原文件。</h2>
+<p>保存并关闭练习文件。在文件资源管理器里复制整个练习文件夹，粘贴在同一层，给副本起个没用过的名字，如“试改02”。只打开副本。</p>
+<blockquote>【原来对的部分】必须保持不变。我想试【一个变化】。先别动文件。请告诉我怎样查清它会读哪里、写哪里。无法确认就说不知道，先等我核对。</blockquote>
+<p>另开聊天保护不了文件。若仍可能写到原位置，先停下找带练。确认只影响副本后，每次只改一处，把原来做对的例子和新情况各试一次。失败就放下副本。</p>
+</section>
+<section id="save">
+<span class="tag">04　顺利做完也值得记</span>
+<h2>哪一句话，明天你还想用？</h2>
+<p>不想再动原聊天，就自己写四行，或把有用的原句和核对结果另存。愿意继续聊，也可以把下面这段发到原对话。</p>
+<blockquote>请根据这次对话写四行续做卡。① 目标和不能改的内容。② 可用版本和重新操作的步骤。③ 我亲自核对过什么，还有什么没试。④ 卡点或最有用的原句，下一步先做什么。没有证据的写“待确认”。只写文字，不改文件。</blockquote>
+<p>核对后把它存进自己的 <a href="续做模板.txt" download>续做卡文本模板</a>。只把自己确认过的结果记成“做对了”。不用上交。</p>
+</section>
+<section id="resume">
+<span class="tag">05　把旧对话收起来</span>
+<h2>只看四行，能接着做吗？</h2>
+<p>在新对话中贴下方问法，附上允许使用的续做卡内容，去掉身份、路径和业务信息。没有新对话功能，就自己照卡做一步。</p>
+<blockquote>这是我留给自己的记录【粘贴脱敏后的四行】。请先复述什么不能改。如果缺信息，只问一个问题，等我回答。信息够了就说一个不用改文件的核对动作，以及怎样判断对错。你看不到的请说不确定。涉及位置时教我自己核对完整位置，不要索取路径。</blockquote>
+<p>自己找回那份成果，复核一处。仍需翻旧聊天，就只补缺的那一句。下次试着用自己的说法，看看哪种问法更容易让你继续。</p>
+</section>
+<section id="help">
+<span class="tag">06　随时可以找人</span>
+<h2>把你看到的告诉对方就够了。</h2>
+<p>题目或结果不明白，找本期通知里的带练同事。环境检查没通过，找环境负责人。权限或安全提示直接按公司流程求助。</p>
+<blockquote>我在【哪一步】想得到【结果】，实际看到【现象】。我试过【做法和结果／还没试】。我担心会影响【内容】。能帮我确认下一步吗？</blockquote>
+<p>只说练习现象，别贴整段聊天、整屏截图或日志。求助后，记下对方先看了哪里。下次碰到类似情况，就知道从哪儿问起。</p>
+</section>
+</div>
+</div>
+<aside><strong>这些情况先停下</strong>遇到权限、安全提示、额外安装、正式记录或客户系统，按公司流程找 IT 或相应负责人。只用获准的练习材料，不发送账号密码、个人信息或保密内容。</aside>
+<footer><div class="links"><a href="AI-Gym-员工速查表.pdf">打开员工速查表 ↗</a><a href="续做模板.txt" download>保存空白续做卡 ↓</a></div><span>本页离线可用，不采集对话或反馈</span></footer>
+</main>
+<script>
+const links=Array.from(document.querySelectorAll('nav a'));
+const pages=Array.from(document.querySelectorAll('section'));
+function choose(){
+ const here=links.find(a=>a.hash===location.hash)||links[1];
+ for(const a of links){if(a===here)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')}
+ for(const s of pages)s.hidden='#'+s.id!==here.hash;
+}
+for(const a of links)a.addEventListener('click',e=>{
+ if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
+ e.preventDefault();location.hash=a.hash;choose()
+});
+for(const s of pages){
+ const quote=s.querySelector('blockquote'), row=document.createElement('div'), button=document.createElement('button'),status=document.createElement('span');
+ row.className='tools';button.textContent='复制这段话';status.setAttribute('role','status');row.append(button,status);quote.after(row);
+ button.onclick=async()=>{
+  try{await navigator.clipboard.writeText(quote.textContent);status.textContent='已复制，请粘贴后替换【】中的内容。'}
+  catch{const r=document.createRange();r.selectNodeContents(quote);const sel=window.getSelection();sel.removeAllRanges();sel.addRange(r);status.textContent='文字已选中，请按 Ctrl + C 或长按复制。'}
+  setTimeout(()=>status.textContent='',4200);
+ }
+}
+document.body.classList.add('js');choose();window.addEventListener('hashchange',choose);
+</script>
+</body>
+</html>
