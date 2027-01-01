@@ -75,6 +75,8 @@ nav a:hover{color:var(--teal);text-decoration:underline}
 .starter .eyebrow{color:var(--lime);font-size:1rem}
 .starter .checks{width:32px}
 .starter p{font-size:1.08rem;line-height:1.6;max-width:38em}
+.starter small{display:block;margin-top:4px;color:#c1dbcf}
+#next-chat{margin-top:14px}#next-chat label{font-weight:500}
 .block{padding-block:76px}
 .demo-select{display:flex;gap:28px;align-items:end;margin-top:58px;border-bottom:1px solid var(--rule)}
 .demo-select a{display:block;text-decoration:none;font-weight:750;padding:12px 0;color:var(--muted);border-bottom:4px solid transparent}
@@ -140,6 +142,14 @@ summary::-webkit-details-marker{display:none}
 .moves .mono{color:var(--teal);font-size:.95rem}
 .moves blockquote{padding:16px 18px;background:#fff;border-left:4px solid var(--teal);margin-bottom:14px}
 .moves .note{margin-top:12px}
+#adapt{margin-top:12px;background:#e4eee8;padding:20px 24px;border:0;border-radius:12px}
+#adapt summary{font-size:1.12rem}
+.compare{display:grid;grid-template-columns:1fr 1fr;gap:36px;margin-top:21px}
+.compare>div{min-width:0}.compare h3{font-size:1rem;margin:20px 0 8px}
+.compare .btn,#method-result button{margin:12px 0}
+.compare label{display:block;margin-bottom:4px}
+.compare select{max-width:100%}#adapt .note{margin-top:10px}
+#original{padding:16px 22px;background:var(--cream);border-left:4px solid var(--teal);border-radius:4px}
 .compact{padding-top:0}
 .journal{display:grid;grid-template-columns:45% 55%;background:#e0eeda;border-radius:18px;padding:clamp(28px,4vw,58px)}
 .journal-left{padding-right:14%}
@@ -170,6 +180,7 @@ footer .brand{color:var(--lime);font-size:24px}
  .journal-left{padding-right:9%}
 }
 @media(max-width:760px){
+ .compare{grid-template-columns:1fr;gap:20px}#adapt{padding:16px}
  .demo-select{margin-top:30px;font-size:.91rem;gap:14px}.example-block{padding-bottom:44px;scroll-margin-top:75px}
  .block{padding-block:46px}.compact{padding-top:0}
  .top{min-height:70px;gap:16px}nav{font-size:.86rem;gap:16px}
@@ -213,7 +224,7 @@ footer .brand{color:var(--lime);font-size:24px}
 }
 @media(max-width:360px){.hero .row{gap:7px}.hero .btn,.hero .linkbtn{font-size:.85rem}.hero .btn{padding:10px}.options button{padding:12px}.steps h3{font-size:1.1rem}}
 @media print{
- .demo-select,#relay{display:none!important}
+ .demo-select,#relay,#adapt{display:none!important}
  :root{font-size:10pt;background:white}
  .shell{width:100%}button,.hero-art,nav,#demo,footer,.hero .row,.journal-right,.eyebrow,#toast,.skip{display:none!important}
  .hero,.journal,.block,.moves,.starter,.steps,.help,.section-intro,.top{display:block;padding:8pt 0;min-height:0;border:0;color:var(--ink);background:white}
@@ -224,7 +235,7 @@ footer .brand{color:var(--lime);font-size:24px}
  .steps article>span{font-size:16pt}.steps h3{display:inline-block;margin:0 10pt}
  .moves blockquote{margin:6pt 0;padding:6pt 10pt}.journal-left{padding:0}
 }</style>
-<noscript><style>button,.demo-base,.journal-right,.options{display:none!important}.starter{grid-template-columns:1fr}.journal{display:block}.demo-frame+noscript p{padding:16px 0}</style></noscript>
+<noscript><style>button,.demo-base,.journal-right,.options,#adapt{display:none!important}.starter{grid-template-columns:1fr}.journal{display:block}.demo-frame+noscript p{padding:16px 0}</style></noscript>
 </head>
 <body id="home">
 <a href="#main" class="skip">跳至练习</a>
@@ -437,7 +448,7 @@ footer .brand{color:var(--lime);font-size:24px}
 </svg></template>
 <section class="shell starter">
   <div class="eyebrow"><i class="checks"></i>先借你一句</div>
-  <p id="first">我不知道这叫什么。请先问我一个看着屏幕就能回答的问题，等我回答。先别改东西。</p>
+  <div><p id="first">刚才显示已保存，可我找不到文件。请先问我一个看着屏幕就能回答的问题，等我回答。先别改东西。</p><small id="first-tip">先照抄。遇到自己的情况时，只换第一句。</small></div>
   <button class="btn lime small" data-copy="first">复制这句话</button>
 </section>
 <div class="shell demo-select" aria-label="切换示范">
@@ -497,7 +508,8 @@ footer .brand{color:var(--lime);font-size:24px}
         <span class="index">完成　/　把这次的方法带走</span>
         <h3 tabindex="-1">说不出术语，也能查清楚。</h3>
         <p>你找到了保存位置，又亲自确认了三行内容。下次把第一句换成你当时看到的现象。</p>
-        <blockquote id="takeaway">我只知道刚才发生了什么，说不清原因。请先问我一个看屏幕就能回答的问题，再告诉我一个不改文件的核对办法。</blockquote>
+        <label>只写练习现象，别填真实路径<input id="phenomenon" type="text" maxlength="160" autocomplete="off" placeholder="刚才显示已保存，可我找不到文件。"></label>
+        <blockquote id="takeaway">刚才显示已保存，可我找不到文件。请先问我一个看屏幕就能回答的问题，再告诉我一个不改文件的核对办法。</blockquote>
         <div class="row"><button class="btn small" data-copy="takeaway">复制这句</button><a class="linkbtn" href="#practice">去做本期练习 <svg class="arrow" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 12h17M13 5l7 7-7 7" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="linkbtn" href="#relay">试试换聊天</a></div>
       </section>
       <div class="demo-base"><button id="restart" hidden>重新看一遍</button><button data-copy="example" id="copy-example">复制示范里的完整问法</button></div>
@@ -559,33 +571,63 @@ footer .brand{color:var(--lime);font-size:24px}
   <div class="moves"><details open>
 <summary><span class="mono">01</span>我说不清哪里不对</summary>
 <blockquote id="move1">我刚才【做了什么】，看到【现象】。我不知道问题叫什么。一次问我一个看屏幕就能回答的问题，先别改任何东西。等我答完再继续。</blockquote>
-<button class="btn small secondary" data-copy="move1">复制这句</button>
+<div class="row"><button class="btn small secondary" data-copy="move1">复制这句</button>
+<button class="linkbtn adapt" data-move="1" data-alt="我刚才【做了什么】，看到【现象】。请先给我两个看屏幕就能分辨的选项，允许我说都不像。等我选完再继续。先别改东西。" data-label="我说不清哪里不对">换一种问法</button></div>
 <p class="note">听不懂就试着改一句。“给我两种看得见的情况，也允许我回答都不像。”</p></details>
 <details>
 <summary><span class="mono">02</span>我第一次做，想知道先点哪里</summary>
 <blockquote id="move2">我有【练习材料】，想得到【结果】，请保留【不能改的内容】。我没写过代码。请先告诉我怎样判断做对了，再说第一步该点哪里、应该看到什么。</blockquote>
-<button class="btn small secondary" data-copy="move2">复制这句</button>
+<div class="row"><button class="btn small secondary" data-copy="move2">复制这句</button>
+<button class="linkbtn adapt" data-move="2" data-alt="我有【练习材料】，想得到【结果】，请保留【不能改的内容】。我没写过代码。每次只教一个动作，按“看哪里、点什么、怎样确认”写成三行，等我反馈。" data-label="我第一次做，想知道先点哪里">换一种问法</button></div>
 <p class="note">先用一个小例子。自己想好结果，再和实际情况对照。</p></details>
 <details>
 <summary><span class="mono">03</span>这版挺好，我不敢再动</summary>
 <blockquote id="move3">【原来做对的部分】必须保留。我想试【一个变化】。请先告诉我怎么在自己的屏幕上核对读写位置，先别修改或运行。你不知道的地方就说不知道。</blockquote>
-<button class="btn small secondary" data-copy="move3">复制这句</button>
+<div class="row"><button class="btn small secondary" data-copy="move3">复制这句</button>
+<button class="linkbtn adapt" data-move="3" data-alt="【原来做对的部分】不能改，我想试【一个变化】。先列两栏，分别写可能读到的文件和可能写入的文件。不知道就标出来。只解释，不动手。" data-label="这版挺好，我不敢再动">换一种问法</button></div>
 <p class="note">保留原聊天，另开对话。复制整个练习文件夹，自己核对完整位置，不能只看末尾文件夹名。确认只影响副本后再动手。</p></details>
 <details>
 <summary><span class="mono">04</span>改完以后，怎么判断没改坏</summary>
 <blockquote id="move4">我只改了【一处】，预期【结果】，实际【现象】。请先帮我找一个小例子检查新变化，再提醒我复查以前做对的地方。不要替我断言已经通过。</blockquote>
-<button class="btn small secondary" data-copy="move4">复制这句</button>
+<div class="row"><button class="btn small secondary" data-copy="move4">复制这句</button>
+<button class="linkbtn adapt" data-move="4" data-alt="我只改了【一处】，预期【结果】，实际【现象】。请先给一张只有两行的对照表，第一行检查这次变化，第二行复查原有结果。实际结果那一栏留给我填。" data-label="改完以后，怎么判断没改坏">换一种问法</button></div>
 <p class="note">两次都符合预期再留下新版。结果不对时放下试改副本，回到原来核对过的那一份。</p></details>
 <details>
 <summary><span class="mono">05</span>我想换个聊天接着做</summary>
 <blockquote id="move5">请只看我提供的记录【贴允许分享的四行】。先复述不能改什么，再问一个最必要的问题。信息够了就给一个不改文件的检查动作和判断依据。涉及位置时教我自己核对，不索要路径。</blockquote>
-<button class="btn small secondary" data-copy="move5">复制这句</button>
+<div class="row"><button class="btn small secondary" data-copy="move5">复制这句</button>
+<button class="linkbtn adapt" data-move="5" data-alt="只看这份记录【贴允许分享的四行】，请指出最容易误解的一处，问我一个能核实它的问题。先别动文件，不要索取真实路径。" data-label="我想换个聊天接着做">换一种问法</button></div>
 <p class="note">收起旧对话。能找到文件、接着做一步、自己判断对错吗？缺什么就补哪一句。</p></details>
 <details>
 <summary><span class="mono">06</span>我想把好方法带回工位</summary>
 <blockquote id="move6">请从这次练习中提取一句我下次可以再用的问法。写出什么时候有用、我实际检查过什么、什么时候该停下。原话和转述请分开，没有证据的写未验证。</blockquote>
-<button class="btn small secondary" data-copy="move6">复制这句</button>
+<div class="row"><button class="btn small secondary" data-copy="move6">复制这句</button>
+<button class="linkbtn adapt" data-move="6" data-alt="根据这次练习，找出我真正用过的一句问法。先告诉我哪种情形下它会误导我。没证据的地方写未验证，提醒我该怎么核对。" data-label="我想把好方法带回工位">换一种问法</button></div>
 <p class="note">下次遇到第二个问题，先用模拟材料试一下。算上核对与维护的时间，省事吗？更喜欢原来的做法也可以。</p></details></div>
+  <details id="adapt">
+    <summary>下一步，把一句现成的话改成你自己的。</summary>
+    <div class="compare">
+      <div>
+        <label>挑个时候试一下<select id="choose-move" aria-label="挑一个想改的问法"></select></label>
+        <h3>第一遍，照着问</h3>
+        <p id="original"></p>
+        <button class="btn small secondary" data-copy="original">复制原来的问法</button>
+        <p class="note">用同一个小例子，再试第二种说法。挑更容易看懂、能核对下一步的那句。也可以两句都不用。</p>
+      </div>
+      <div>
+        <label>第二遍，试着只改一处<textarea rows="4" id="variant" autocomplete="off"></textarea></label>
+        <button class="btn small secondary" data-copy="variant">复制改过的问法</button>
+        <label>我下次会怎么选<select id="preference">
+          <option value="unknown">还没试，先留着比较</option><option value="old">原来的更顺手</option>
+          <option value="new">保留改过的说法</option><option value="stop">两句都不适合，记下原因</option>
+        </select></label>
+        <label>我怎么看出它有用或不合适？<textarea id="evidence" rows="2" placeholder="只写练习里的依据。也可写什么时候该停下来。" autocomplete="off"></textarea></label>
+        <div class="row"><button class="btn small" id="save-method">保存我的方法</button><button class="linkbtn" id="preview-method">看一眼再存</button></div>
+      </div>
+    </div>
+    <div id="method-result" hidden><label>我的方法　/　只给自己看<textarea rows="7" id="method-text" readonly></textarea></label><button class="btn small secondary" data-copy="method-text">复制到自己的笔记</button></div>
+    <p class="note">每种问法可以分别修改。草稿只在本页暂存，请在关闭前保存。想分享就另写一句练习经验，不要转发整个笔记。</p>
+  </details>
 </section>
 <section id="resume" class="shell block compact">
   <div class="journal">
@@ -595,7 +637,7 @@ footer .brand{color:var(--lime);font-size:24px}
       <p>第一次做出好结果，或决定暂停时，再写这四行。写不全就留“待确认”。</p>
       <details><summary>看看别人会怎么写</summary><p>① 找到练习结果，保留原件。<br>② 打开「练习副本」里的「结果」。<br>③ 三行已对照，没试过换一个例子。<br>④ 有用的话是“告诉我看哪里”。下次先读最后一行。</p></details>
       <details><summary>让原聊天帮我起草</summary><p id="draft">请只按本次对话写四行。目标和限制、可用版本和操作、已验证和没试过的地方、有用的原话或卡点及下一步。只有我亲自确认过的才算已验证，不知道的写待确认。只给文字。</p><button class="btn small secondary" data-copy="draft">复制起草请求</button></details>
-      <p class="note">这里只写练习内容。页面不联网保存，刷新或关闭前请自行保存到获准位置。无需提交个人记录。</p>
+      <p class="note">这张卡只存文字。练习文件请单独保留副本。页面不会上传记录，刷新或关闭前请自行保存到获准位置。无需提交个人记录。</p>
       <noscript><p>打开记事本，依次写下目标和限制、可用版本和步骤、核对结果、卡住的地方和下一步。</p></noscript>
     </div>
     <div class="journal-right">
@@ -604,7 +646,14 @@ footer .brand{color:var(--lime);font-size:24px}
       <label>3　亲自核对过什么？还有什么没试？<textarea id="j3" rows="2" autocomplete="off" placeholder="分清实际结果和 AI 的建议"></textarea></label>
       <label>4　哪句话有用，或卡在哪里？下次先做什么？<textarea id="j4" rows="2" autocomplete="off" placeholder="只留下一步需要知道的事"></textarea></label>
       <div class="row"><button class="btn" id="save">保存为文本</button><button class="btn secondary" id="preview">先看续做卡</button></div>
-      <div id="journal-result" hidden><label>亲自核对后再复制。只在获准位置使用。<textarea rows="8" readonly id="journal-text"></textarea></label><button class="btn small" data-copy="journal-text">复制四行</button></div>
+      <div id="journal-result" hidden>
+        <label>先核对四行，改动上面的记录后重新预览。<textarea rows="8" readonly id="journal-text"></textarea></label>
+        <button class="btn small secondary" data-copy="journal-text">只复制四行</button>
+        <details id="next-chat"><summary>想在新聊天接着问？</summary>
+          <label>下面是四行和接手问法。先删掉路径、身份和业务信息，再复制到获准工具。这里的修改不会改变上面的个人卡。<textarea rows="10" id="handoff" autocomplete="off"></textarea></label>
+          <button class="btn small" data-copy="handoff">复制给新聊天的内容</button>
+        </details>
+      </div>
     </div>
   </div>
 </section>
@@ -696,18 +745,71 @@ all('[data-hint]').forEach(b=>b.onclick=()=>{
   el.setAttribute('tabindex','-1');el.focus({preventScroll:true});el.scrollIntoView({block:'nearest'});
 });
 one('#restart').onclick=()=>setScene(0);
-const journal=all('.journal-right label textarea:not([readonly])');
+one('#phenomenon').oninput=e=>{
+  const line=e.target.value.trim()||e.target.placeholder;
+  one('#takeaway').textContent=line+(/[。！？.!?]$/.test(line)?'':'。')+'请先问我一个看屏幕就能回答的问题，再告诉我一个不改文件的核对办法。';
+};
+const drafts=new Map();
+const choose=one('#choose-move');
+function switchDraft(i){
+  const d=drafts.get(i);
+  choose.value=i;
+  one('#original').textContent=d.base;
+  one('#variant').value=d.variant;
+  one('#preference').value=d.pref;
+  one('#evidence').value=d.evidence;
+  one('#method-result').hidden=true;
+  one('#method-text').value='';
+}
+for(const b of all('[data-move]')){
+  const i=b.dataset.move;
+  drafts.set(i,{base:one('#move'+i).textContent,variant:b.dataset.alt,pref:'unknown',evidence:''});
+  choose.add(new Option(b.dataset.label,i));
+  b.onclick=()=>{
+    switchDraft(i);one('#adapt').open=true;one('#adapt').scrollIntoView({block:'start'});
+    choose.focus({preventScroll:true});
+  };
+}
+choose.onchange=()=>switchDraft(choose.value);
+switchDraft('1');
+for(const control of all('#variant,#preference,#evidence'))control.oninput=()=>{
+  Object.assign(drafts.get(choose.value),{variant:one('#variant').value,pref:one('#preference').value,evidence:one('#evidence').value});
+  one('#method-result').hidden=true;one('#method-text').value='';
+};
+function method(){
+  const d=drafts.get(choose.value);
+  if(d.pref==='new'&&!d.variant.trim()){
+    one('#variant').focus();say('先写下改过的问法，或选择另一种做法。');return ''
+  }
+  const lines=['遇到这种情况　'+choose.selectedOptions[0].text,'我的选择　'+one('#preference').selectedOptions[0].text];
+  if(['old','unknown'].includes(d.pref))lines.push('原问法　'+d.base);
+  if(['new','unknown'].includes(d.pref)&&d.variant.trim())lines.push('改写　'+d.variant.trim());
+  lines.push('核对依据或停止条件　'+(d.evidence.trim()||'待确认'));
+  one('#method-text').value=lines.join('\n');one('#method-result').hidden=false;
+  return lines.join('\r\n')+'\r\n'
+}
+one('#preview-method').onclick=()=>{if(method())one('#method-result').scrollIntoView({block:'nearest'})};
+one('#save-method').onclick=()=>{
+  const text=method();if(text)download('我的方法-'+choose.value+'-'+Date.now()+'.txt',text)
+};
+const journal=all('.journal-right>label textarea');
 const labels=['目标和限制','可用版本和步骤','亲自核对和未验证','卡点或有用的话及下一步'];
 function getNote(){
   return journal.map((q,i)=>(i+1)+'　'+labels[i]+'｜'+(q.value.trim().replace(/[\r\n]+/g,'　')||'待确认')).join('\n')
 }
 function showNote(){
   if(journal.every(q=>!q.value.trim())){journal[0].focus();say('先写下你想做的事，其他几行可以稍后再补。');return false}
-  one('#journal-text').value=getNote();
+  const note=getNote();
+  if(note!==one('#journal-text').value){
+    one('#journal-text').value=note;
+    one('#handoff').value=note+'\n\n请先复述什么不能改。信息不够就问我一个看屏幕能回答的问题，等我回答。信息够了就给我一个不改文件的核对动作和判断依据。教我自己核对位置，不要索取实际路径。';
+  }
   one('#journal-result').hidden=false;
   return true
 }
-journal.forEach(el=>el.addEventListener('input',()=>{one('#journal-result').hidden=true;one('#journal-text').value=''}));
+journal.forEach(el=>el.addEventListener('input',()=>{
+  one('#journal-result').hidden=true;one('#journal-text').value='';one('#handoff').value='';one('#next-chat').open=false;
+}));
 one('#preview').onclick=()=>{if(showNote())one('#journal-result').scrollIntoView({block:'nearest'})};
 one('#save').onclick=()=>{
   if(!showNote())return;
@@ -722,10 +824,11 @@ function configure(data){
   choosePanel(linked?location.hash:relay?'#relay':'#demo',linked);
   if(relay){
     one('#hero-title').innerHTML='原对话舍不得动？<br><em>换个窗口接着练。</em>';
-    one('#hero-intro').textContent='原聊天留着，另开一个对话。用四行记录接手一次，再亲自检查 AI 说得对不对。';
+    one('#hero-intro').textContent='旧聊天不用动。照着它给自己记四行，再开一个新对话，看看能不能接着做。';
     one('.hero-art').replaceChildren(one('#relay-art').content.cloneNode(true));
     one('#hero-button').href='#relay';one('#hero-button span').textContent='试一次换聊天';
-    one('#first').textContent='请帮我留下四行。目标和限制、可用版本和操作、已核对的结果、卡点及下一步。不确定的地方写待确认，先别改文件。';
+    one('#first').textContent='练习原件要保留。记录写着“练习 › 试改02”，窗口显示“归档 › 试改02”。请先问我一个看屏幕能回答的问题，别改文件。';
+    one('#first-tip').textContent='这是虚构例子。用自己的记录时，先去掉真实路径。';
   }
   const put=(sel,val)=>{if(val)one(sel).textContent=val};
   const addLink=(sel,name,where)=>{

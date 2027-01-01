@@ -36,7 +36,8 @@ def moves():
         rows.append(f"""<details{' open' if i == 1 else ''}>
 <summary><span class="mono">{i:02}</span>{txt['title']}</summary>
 <blockquote id="move{i}">{txt['ask']}</blockquote>
-<button class="btn small secondary" data-copy="move{i}">复制这句</button>
+<div class="row"><button class="btn small secondary" data-copy="move{i}">复制这句</button>
+<button class="linkbtn adapt" data-move="{i}" data-alt="{txt['alt']}" data-label="{txt['title']}">换一种问法</button></div>
 <p class="note">{txt['check']}</p></details>""")
     return "\n".join(rows)
 

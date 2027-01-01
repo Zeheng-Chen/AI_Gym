@@ -7,7 +7,7 @@
 <title>AI Gym · 双周练习场</title>
 <style>{{COMMON_CSS}}
 {{LEARN_CSS}}</style>
-<noscript><style>button,.demo-base,.journal-right,.options{display:none!important}.starter{grid-template-columns:1fr}.journal{display:block}.demo-frame+noscript p{padding:16px 0}</style></noscript>
+<noscript><style>button,.demo-base,.journal-right,.options,#adapt{display:none!important}.starter{grid-template-columns:1fr}.journal{display:block}.demo-frame+noscript p{padding:16px 0}</style></noscript>
 </head>
 <body id="home">
 <a href="#main" class="skip">跳至练习</a>
@@ -29,7 +29,7 @@
 <template id="relay-art">{{RELAY_ART}}</template>
 <section class="shell starter">
   <div class="eyebrow"><i class="checks"></i>先借你一句</div>
-  <p id="first">我不知道这叫什么。请先问我一个看着屏幕就能回答的问题，等我回答。先别改东西。</p>
+  <div><p id="first">刚才显示已保存，可我找不到文件。请先问我一个看着屏幕就能回答的问题，等我回答。先别改东西。</p><small id="first-tip">先照抄。遇到自己的情况时，只换第一句。</small></div>
   <button class="btn lime small" data-copy="first">复制这句话</button>
 </section>
 <div class="shell demo-select" aria-label="切换示范">
@@ -89,7 +89,8 @@
         <span class="index">完成　/　把这次的方法带走</span>
         <h3 tabindex="-1">说不出术语，也能查清楚。</h3>
         <p>你找到了保存位置，又亲自确认了三行内容。下次把第一句换成你当时看到的现象。</p>
-        <blockquote id="takeaway">我只知道刚才发生了什么，说不清原因。请先问我一个看屏幕就能回答的问题，再告诉我一个不改文件的核对办法。</blockquote>
+        <label>只写练习现象，别填真实路径<input id="phenomenon" type="text" maxlength="160" autocomplete="off" placeholder="刚才显示已保存，可我找不到文件。"></label>
+        <blockquote id="takeaway">刚才显示已保存，可我找不到文件。请先问我一个看屏幕就能回答的问题，再告诉我一个不改文件的核对办法。</blockquote>
         <div class="row"><button class="btn small" data-copy="takeaway">复制这句</button><a class="linkbtn" href="#practice">去做本期练习 {{ARROW}}</a><a class="linkbtn" href="#relay">试试换聊天</a></div>
       </section>
       <div class="demo-base"><button id="restart" hidden>重新看一遍</button><button data-copy="example" id="copy-example">复制示范里的完整问法</button></div>
@@ -149,6 +150,30 @@
 <section id="ask" class="shell block">
   <div class="section-intro"><div><span class="eyebrow"><i class="lanes"></i>遇到哪一步，就拿哪一句</span><h2>选一句，改成你的说法。</h2></div><p class="note">把【】换成你的情况。<br>涉及敏感信息时，用虚构例子描述。</p></div>
   <div class="moves">{{MOVES}}</div>
+  <details id="adapt">
+    <summary>下一步，把一句现成的话改成你自己的。</summary>
+    <div class="compare">
+      <div>
+        <label>挑个时候试一下<select id="choose-move" aria-label="挑一个想改的问法"></select></label>
+        <h3>第一遍，照着问</h3>
+        <p id="original"></p>
+        <button class="btn small secondary" data-copy="original">复制原来的问法</button>
+        <p class="note">用同一个小例子，再试第二种说法。挑更容易看懂、能核对下一步的那句。也可以两句都不用。</p>
+      </div>
+      <div>
+        <label>第二遍，试着只改一处<textarea rows="4" id="variant" autocomplete="off"></textarea></label>
+        <button class="btn small secondary" data-copy="variant">复制改过的问法</button>
+        <label>我下次会怎么选<select id="preference">
+          <option value="unknown">还没试，先留着比较</option><option value="old">原来的更顺手</option>
+          <option value="new">保留改过的说法</option><option value="stop">两句都不适合，记下原因</option>
+        </select></label>
+        <label>我怎么看出它有用或不合适？<textarea id="evidence" rows="2" placeholder="只写练习里的依据。也可写什么时候该停下来。" autocomplete="off"></textarea></label>
+        <div class="row"><button class="btn small" id="save-method">保存我的方法</button><button class="linkbtn" id="preview-method">看一眼再存</button></div>
+      </div>
+    </div>
+    <div id="method-result" hidden><label>我的方法　/　只给自己看<textarea rows="7" id="method-text" readonly></textarea></label><button class="btn small secondary" data-copy="method-text">复制到自己的笔记</button></div>
+    <p class="note">每种问法可以分别修改。草稿只在本页暂存，请在关闭前保存。想分享就另写一句练习经验，不要转发整个笔记。</p>
+  </details>
 </section>
 <section id="resume" class="shell block compact">
   <div class="journal">
@@ -158,7 +183,7 @@
       <p>第一次做出好结果，或决定暂停时，再写这四行。写不全就留“待确认”。</p>
       <details><summary>看看别人会怎么写</summary><p>① 找到练习结果，保留原件。<br>② 打开「练习副本」里的「结果」。<br>③ 三行已对照，没试过换一个例子。<br>④ 有用的话是“告诉我看哪里”。下次先读最后一行。</p></details>
       <details><summary>让原聊天帮我起草</summary><p id="draft">请只按本次对话写四行。目标和限制、可用版本和操作、已验证和没试过的地方、有用的原话或卡点及下一步。只有我亲自确认过的才算已验证，不知道的写待确认。只给文字。</p><button class="btn small secondary" data-copy="draft">复制起草请求</button></details>
-      <p class="note">这里只写练习内容。页面不联网保存，刷新或关闭前请自行保存到获准位置。无需提交个人记录。</p>
+      <p class="note">这张卡只存文字。练习文件请单独保留副本。页面不会上传记录，刷新或关闭前请自行保存到获准位置。无需提交个人记录。</p>
       <noscript><p>打开记事本，依次写下目标和限制、可用版本和步骤、核对结果、卡住的地方和下一步。</p></noscript>
     </div>
     <div class="journal-right">
@@ -167,7 +192,14 @@
       <label>3　亲自核对过什么？还有什么没试？<textarea id="j3" rows="2" autocomplete="off" placeholder="分清实际结果和 AI 的建议"></textarea></label>
       <label>4　哪句话有用，或卡在哪里？下次先做什么？<textarea id="j4" rows="2" autocomplete="off" placeholder="只留下一步需要知道的事"></textarea></label>
       <div class="row"><button class="btn" id="save">保存为文本</button><button class="btn secondary" id="preview">先看续做卡</button></div>
-      <div id="journal-result" hidden><label>亲自核对后再复制。只在获准位置使用。<textarea rows="8" readonly id="journal-text"></textarea></label><button class="btn small" data-copy="journal-text">复制四行</button></div>
+      <div id="journal-result" hidden>
+        <label>先核对四行，改动上面的记录后重新预览。<textarea rows="8" readonly id="journal-text"></textarea></label>
+        <button class="btn small secondary" data-copy="journal-text">只复制四行</button>
+        <details id="next-chat"><summary>想在新聊天接着问？</summary>
+          <label>下面是四行和接手问法。先删掉路径、身份和业务信息，再复制到获准工具。这里的修改不会改变上面的个人卡。<textarea rows="10" id="handoff" autocomplete="off"></textarea></label>
+          <button class="btn small" data-copy="handoff">复制给新聊天的内容</button>
+        </details>
+      </div>
     </div>
   </div>
 </section>

@@ -39,18 +39,71 @@ all('[data-hint]').forEach(b=>b.onclick=()=>{
   el.setAttribute('tabindex','-1');el.focus({preventScroll:true});el.scrollIntoView({block:'nearest'});
 });
 one('#restart').onclick=()=>setScene(0);
-const journal=all('.journal-right label textarea:not([readonly])');
+one('#phenomenon').oninput=e=>{
+  const line=e.target.value.trim()||e.target.placeholder;
+  one('#takeaway').textContent=line+(/[。！？.!?]$/.test(line)?'':'。')+'请先问我一个看屏幕就能回答的问题，再告诉我一个不改文件的核对办法。';
+};
+const drafts=new Map();
+const choose=one('#choose-move');
+function switchDraft(i){
+  const d=drafts.get(i);
+  choose.value=i;
+  one('#original').textContent=d.base;
+  one('#variant').value=d.variant;
+  one('#preference').value=d.pref;
+  one('#evidence').value=d.evidence;
+  one('#method-result').hidden=true;
+  one('#method-text').value='';
+}
+for(const b of all('[data-move]')){
+  const i=b.dataset.move;
+  drafts.set(i,{base:one('#move'+i).textContent,variant:b.dataset.alt,pref:'unknown',evidence:''});
+  choose.add(new Option(b.dataset.label,i));
+  b.onclick=()=>{
+    switchDraft(i);one('#adapt').open=true;one('#adapt').scrollIntoView({block:'start'});
+    choose.focus({preventScroll:true});
+  };
+}
+choose.onchange=()=>switchDraft(choose.value);
+switchDraft('1');
+for(const control of all('#variant,#preference,#evidence'))control.oninput=()=>{
+  Object.assign(drafts.get(choose.value),{variant:one('#variant').value,pref:one('#preference').value,evidence:one('#evidence').value});
+  one('#method-result').hidden=true;one('#method-text').value='';
+};
+function method(){
+  const d=drafts.get(choose.value);
+  if(d.pref==='new'&&!d.variant.trim()){
+    one('#variant').focus();say('先写下改过的问法，或选择另一种做法。');return ''
+  }
+  const lines=['遇到这种情况　'+choose.selectedOptions[0].text,'我的选择　'+one('#preference').selectedOptions[0].text];
+  if(['old','unknown'].includes(d.pref))lines.push('原问法　'+d.base);
+  if(['new','unknown'].includes(d.pref)&&d.variant.trim())lines.push('改写　'+d.variant.trim());
+  lines.push('核对依据或停止条件　'+(d.evidence.trim()||'待确认'));
+  one('#method-text').value=lines.join('\n');one('#method-result').hidden=false;
+  return lines.join('\r\n')+'\r\n'
+}
+one('#preview-method').onclick=()=>{if(method())one('#method-result').scrollIntoView({block:'nearest'})};
+one('#save-method').onclick=()=>{
+  const text=method();if(text)download('我的方法-'+choose.value+'-'+Date.now()+'.txt',text)
+};
+const journal=all('.journal-right>label textarea');
 const labels=['目标和限制','可用版本和步骤','亲自核对和未验证','卡点或有用的话及下一步'];
 function getNote(){
   return journal.map((q,i)=>(i+1)+'　'+labels[i]+'｜'+(q.value.trim().replace(/[\r\n]+/g,'　')||'待确认')).join('\n')
 }
 function showNote(){
   if(journal.every(q=>!q.value.trim())){journal[0].focus();say('先写下你想做的事，其他几行可以稍后再补。');return false}
-  one('#journal-text').value=getNote();
+  const note=getNote();
+  if(note!==one('#journal-text').value){
+    one('#journal-text').value=note;
+    one('#handoff').value=note+'\n\n请先复述什么不能改。信息不够就问我一个看屏幕能回答的问题，等我回答。信息够了就给我一个不改文件的核对动作和判断依据。教我自己核对位置，不要索取实际路径。';
+  }
   one('#journal-result').hidden=false;
   return true
 }
-journal.forEach(el=>el.addEventListener('input',()=>{one('#journal-result').hidden=true;one('#journal-text').value=''}));
+journal.forEach(el=>el.addEventListener('input',()=>{
+  one('#journal-result').hidden=true;one('#journal-text').value='';one('#handoff').value='';one('#next-chat').open=false;
+}));
 one('#preview').onclick=()=>{if(showNote())one('#journal-result').scrollIntoView({block:'nearest'})};
 one('#save').onclick=()=>{
   if(!showNote())return;
@@ -65,10 +118,11 @@ function configure(data){
   choosePanel(linked?location.hash:relay?'#relay':'#demo',linked);
   if(relay){
     one('#hero-title').innerHTML='原对话舍不得动？<br><em>换个窗口接着练。</em>';
-    one('#hero-intro').textContent='原聊天留着，另开一个对话。用四行记录接手一次，再亲自检查 AI 说得对不对。';
+    one('#hero-intro').textContent='旧聊天不用动。照着它给自己记四行，再开一个新对话，看看能不能接着做。';
     one('.hero-art').replaceChildren(one('#relay-art').content.cloneNode(true));
     one('#hero-button').href='#relay';one('#hero-button span').textContent='试一次换聊天';
-    one('#first').textContent='请帮我留下四行。目标和限制、可用版本和操作、已核对的结果、卡点及下一步。不确定的地方写待确认，先别改文件。';
+    one('#first').textContent='练习原件要保留。记录写着“练习 › 试改02”，窗口显示“归档 › 试改02”。请先问我一个看屏幕能回答的问题，别改文件。';
+    one('#first-tip').textContent='这是虚构例子。用自己的记录时，先去掉真实路径。';
   }
   const put=(sel,val)=>{if(val)one(sel).textContent=val};
   const addLink=(sel,name,where)=>{

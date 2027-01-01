@@ -48,6 +48,8 @@ async function checkStudent(browser){
       await pane.locator('[data-go]').click();
     }
     assert(await page.locator('#scene-3').isVisible());
+    await page.fill('#phenomenon','练习副本里找不到刚才的文件');
+    assert.match(await page.innerText('#takeaway'),/^练习副本里找不到刚才的文件。请先问/);
     await page.locator('#restart').click();
     assert(await page.locator('#scene-0').isVisible());
     assert(!await page.locator('#hint-0').isVisible());
@@ -66,8 +68,23 @@ async function checkStudent(browser){
       const src=await btn.getAttribute('data-copy');
       await btn.click();
       const clipboard=await page.evaluate(()=>innerWidth===320?String(getSelection()):window.testClipboard);
-      assert.equal(clipboard,(await page.locator('#'+src).innerText()).trim(),src);
+      assert.equal(clipboard,await page.locator('#'+src).evaluate(el=>(el.value??el.innerText).trim()),src);
     }
+    await page.click('[data-move="2"]');
+    await page.fill('#variant','用我习惯的三行来讲。');
+    await page.fill('#evidence','找到窗口最后一行。');
+    await page.selectOption('#preference','new');
+    await page.selectOption('#choose-move','1');
+    assert(!await page.inputValue('#evidence'));
+    await page.selectOption('#choose-move','2');
+    assert.equal(await page.inputValue('#variant'),'用我习惯的三行来讲。');
+    assert.equal(await page.inputValue('#preference'),'new');
+    const personal=await downloaded(page,'#save-method');
+    assert(personal.bytes.toString().includes('用我习惯的三行来讲。'));
+    assert(!personal.bytes.toString().includes('原问法'));
+    await page.selectOption('#preference','stop');
+    await page.click('#preview-method');
+    assert(!(await page.inputValue('#method-text')).includes('用我习惯的三行来讲。'));
     await page.locator('#preview').click();
     assert.equal(await page.locator('#j1').evaluate(e=>e===document.activeElement),true);
     const sentinel='私有草稿-离线-XY596';
@@ -80,6 +97,12 @@ async function checkStudent(browser){
     assert.equal(rows.length,4);assert(rows[0].includes(sentinel));
     assert(rows[1].includes('待确认')&&rows[2].includes('三行一致')&&rows[3].endsWith('<b>纯文本</b>'));
     assert.equal(await page.locator('#journal-text').inputValue(),rows.join('\n'));
+    await page.click('#next-chat summary');
+    assert((await page.inputValue('#handoff')).includes('请先复述什么不能改'));
+    await page.fill('#handoff','只保留可分享的一句话。');
+    await page.click('#preview');
+    assert.equal(await page.inputValue('#handoff'),'只保留可分享的一句话。');
+    assert((await page.inputValue('#journal-text')).includes(sentinel));
     await page.emulateMedia({media:'print'});
     assert(!await page.locator('#j1').isVisible());
     if(w===1280)await page.pdf({path:target('tmp','试印-学员.pdf'),format:'A4',margin:{top:'14mm',bottom:'14mm',left:'12mm',right:'12mm'}});
@@ -117,6 +140,7 @@ async function checkOrganizer(browser){
   await p.check('input[value=relay]');
   for(const [id,val] of Object.entries(data))await p.fill('#'+id,val);
   assert(!await p.isDisabled('#ok'));
+  assert((await p.innerText('#review')).includes('下载不会更新固定页'));
   await p.check('#ok');assert(!await p.isDisabled('#make'));
   await p.fill('#period','【期次】');assert(await p.isDisabled('#ok'));assert(await p.isDisabled('#make'));
   await p.fill('#period',data.period);

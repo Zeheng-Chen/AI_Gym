@@ -67,6 +67,9 @@ function refresh(){
   one('#progress').textContent=problem||'本期内容已填齐，请核对预览。';
   one('#progress').classList.toggle('error',!valid&&problem.indexOf('还缺')!==0);
   one('#message').value=notice(d);
+  one('#review').textContent=d.entry
+    ?'下载不会更新固定页。请先替换入口处的学员页和材料，按通知链接用学员权限核对本期题目与主题，再发通知。'
+    :'工具不会发布内容或测试内部链接。请先用学员权限试开文件，核对本期题目与主题，再发通知。';
   one('#ok').checked=false;one('#ok').disabled=!valid;lock();
 }
 function reviewed(){
@@ -85,7 +88,7 @@ one('#make').onclick=()=>{
   if(source.split(marker).length!==2){say('未找到学员模板，请改用纯文字。');return}
   const html=source.replace(marker,()=>('id="issue">'+json));
   download('AI-Gym练习场.html',html,'text/html');
-  say('请先在下载目录打开生成的学员页，核对本期信息。尚未发送。');
+  say(d.entry?'请更新固定入口，再按通知链接试开。记得另存底稿。':'请核对生成的学员页，记得另存底稿。尚未发送。');
 };
 one('#text').onclick=()=>{
   const d=reviewed();if(!d)return;
@@ -136,6 +139,7 @@ function restore(allFields){
   if(allFields)one('input[value="'+pending.mode+'"]').checked=true;
   one('#urls').open=fields.some(el=>el.type==='url'&&el.value);
   pending=null;one('#restore').close();refresh();one('#topic').focus();
+  if(!allFields)say('固定信息已沿用。请另选本期主题，再补题目、材料和核对依据。');
 }
 one('#cancel').onclick=()=>one('#restore').close();
 one('#restore').onclose=()=>{pending=null};

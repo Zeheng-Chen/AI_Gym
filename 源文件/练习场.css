@@ -16,6 +16,8 @@ nav a:hover{color:var(--teal);text-decoration:underline}
 .starter .eyebrow{color:var(--lime);font-size:1rem}
 .starter .checks{width:32px}
 .starter p{font-size:1.08rem;line-height:1.6;max-width:38em}
+.starter small{display:block;margin-top:4px;color:#c1dbcf}
+#next-chat{margin-top:14px}#next-chat label{font-weight:500}
 .block{padding-block:76px}
 .demo-select{display:flex;gap:28px;align-items:end;margin-top:58px;border-bottom:1px solid var(--rule)}
 .demo-select a{display:block;text-decoration:none;font-weight:750;padding:12px 0;color:var(--muted);border-bottom:4px solid transparent}
@@ -81,6 +83,14 @@ summary::-webkit-details-marker{display:none}
 .moves .mono{color:var(--teal);font-size:.95rem}
 .moves blockquote{padding:16px 18px;background:#fff;border-left:4px solid var(--teal);margin-bottom:14px}
 .moves .note{margin-top:12px}
+#adapt{margin-top:12px;background:#e4eee8;padding:20px 24px;border:0;border-radius:12px}
+#adapt summary{font-size:1.12rem}
+.compare{display:grid;grid-template-columns:1fr 1fr;gap:36px;margin-top:21px}
+.compare>div{min-width:0}.compare h3{font-size:1rem;margin:20px 0 8px}
+.compare .btn,#method-result button{margin:12px 0}
+.compare label{display:block;margin-bottom:4px}
+.compare select{max-width:100%}#adapt .note{margin-top:10px}
+#original{padding:16px 22px;background:var(--cream);border-left:4px solid var(--teal);border-radius:4px}
 .compact{padding-top:0}
 .journal{display:grid;grid-template-columns:45% 55%;background:#e0eeda;border-radius:18px;padding:clamp(28px,4vw,58px)}
 .journal-left{padding-right:14%}
@@ -111,6 +121,7 @@ footer .brand{color:var(--lime);font-size:24px}
  .journal-left{padding-right:9%}
 }
 @media(max-width:760px){
+ .compare{grid-template-columns:1fr;gap:20px}#adapt{padding:16px}
  .demo-select{margin-top:30px;font-size:.91rem;gap:14px}.example-block{padding-bottom:44px;scroll-margin-top:75px}
  .block{padding-block:46px}.compact{padding-top:0}
  .top{min-height:70px;gap:16px}nav{font-size:.86rem;gap:16px}
@@ -154,7 +165,7 @@ footer .brand{color:var(--lime);font-size:24px}
 }
 @media(max-width:360px){.hero .row{gap:7px}.hero .btn,.hero .linkbtn{font-size:.85rem}.hero .btn{padding:10px}.options button{padding:12px}.steps h3{font-size:1.1rem}}
 @media print{
- .demo-select,#relay{display:none!important}
+ .demo-select,#relay,#adapt{display:none!important}
  :root{font-size:10pt;background:white}
  .shell{width:100%}button,.hero-art,nav,#demo,footer,.hero .row,.journal-right,.eyebrow,#toast,.skip{display:none!important}
  .hero,.journal,.block,.moves,.starter,.steps,.help,.section-intro,.top{display:block;padding:8pt 0;min-height:0;border:0;color:var(--ink);background:white}
