@@ -136,6 +136,11 @@ summary::-webkit-details-marker{display:none}
 .band details{border-color:#5b8076}
 .band #env-info:not(:empty){margin-top:10px;color:var(--lime)}
 .moves{display:grid;grid-template-columns:1fr 1fr;gap:0 44px}
+.coach-copy{border:0;background:var(--ink);color:white;border-radius:12px;padding:18px 24px;margin-bottom:24px}
+.coach-copy summary{font-size:1.1rem}
+.coach-copy blockquote{border-left:3px solid var(--lime);padding-left:16px;margin:16px 0}
+.coach-copy .btn{color:var(--ink);background:var(--lime)}
+.coach-copy .note{color:#c1dbcf}
 .moves details{border-color:#8aafa4;padding:20px 0;align-self:start}
 .moves summary{justify-content:start;font-size:1.16rem}
 .moves summary:after{margin-left:auto}
@@ -224,7 +229,7 @@ footer .brand{color:var(--lime);font-size:24px}
 }
 @media(max-width:360px){.hero .row{gap:7px}.hero .btn,.hero .linkbtn{font-size:.85rem}.hero .btn{padding:10px}.options button{padding:12px}.steps h3{font-size:1.1rem}}
 @media print{
- .demo-select,#relay,#adapt{display:none!important}
+ .demo-select,#relay,#adapt,.coach-copy{display:none!important}
  :root{font-size:10pt;background:white}
  .shell{width:100%}button,.hero-art,nav,#demo,footer,.hero .row,.journal-right,.eyebrow,#toast,.skip{display:none!important}
  .hero,.journal,.block,.moves,.starter,.steps,.help,.section-intro,.top{display:block;padding:8pt 0;min-height:0;border:0;color:var(--ink);background:white}
@@ -568,6 +573,12 @@ footer .brand{color:var(--lime);font-size:24px}
 </div></section>
 <section id="ask" class="shell block">
   <div class="section-intro"><div><span class="eyebrow"><i class="lanes"></i>遇到哪一步，就拿哪一句</span><h2>选一句，改成你的说法。</h2></div><p class="note">把【】换成你的情况。<br>涉及敏感信息时，用虚构例子描述。</p></div>
+  <details class="coach-copy">
+    <summary>不想每次找问法？让新聊天陪你练。</summary>
+    <p>在公司允许的 AI 工具里开空白对话，复制下面这段，再加一句自己看到的练习现象。想暂停就说“留四行”。</p>
+    <blockquote id="tutor">我没写过代码。请根据我能看见的现象带我练，不猜我的屏幕。先不要给代码、改文件或运行。每次只问一个能看着屏幕回答的问题，等我回答。听不懂就给两个看得见的选项，允许我说都不像。信息够时只给一个不改文件的检查动作和明确判据。<br><br>需要权限、安装或遇到安全提示、正式记录、客户系统时，请我停下，说明该找谁。不要索取路径、截图或账户信息。代写求助时只复述我明确说过的事，不推断我有没有点按钮。提示和原因分开写。<br><br>我说“留四行”时请停止追问，写下目标与限制、版本和步骤、我亲自确认与未验证的部分、有效原句或卡点及下一步。没证据的写待确认。</blockquote>
+    <div class="row"><button class="btn small" data-copy="tutor">复制陪练指令</button><span class="note">实际回答可能不同。遇到风险请直接找人。</span></div>
+  </details>
   <div class="moves"><details open>
 <summary><span class="mono">01</span>我说不清哪里不对</summary>
 <blockquote id="move1">我刚才【做了什么】，看到【现象】。我不知道问题叫什么。一次问我一个看屏幕就能回答的问题，先别改任何东西。等我答完再继续。</blockquote>

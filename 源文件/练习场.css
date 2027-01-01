@@ -77,6 +77,11 @@ summary::-webkit-details-marker{display:none}
 .band details{border-color:#5b8076}
 .band #env-info:not(:empty){margin-top:10px;color:var(--lime)}
 .moves{display:grid;grid-template-columns:1fr 1fr;gap:0 44px}
+.coach-copy{border:0;background:var(--ink);color:white;border-radius:12px;padding:18px 24px;margin-bottom:24px}
+.coach-copy summary{font-size:1.1rem}
+.coach-copy blockquote{border-left:3px solid var(--lime);padding-left:16px;margin:16px 0}
+.coach-copy .btn{color:var(--ink);background:var(--lime)}
+.coach-copy .note{color:#c1dbcf}
 .moves details{border-color:#8aafa4;padding:20px 0;align-self:start}
 .moves summary{justify-content:start;font-size:1.16rem}
 .moves summary:after{margin-left:auto}
@@ -165,7 +170,7 @@ footer .brand{color:var(--lime);font-size:24px}
 }
 @media(max-width:360px){.hero .row{gap:7px}.hero .btn,.hero .linkbtn{font-size:.85rem}.hero .btn{padding:10px}.options button{padding:12px}.steps h3{font-size:1.1rem}}
 @media print{
- .demo-select,#relay,#adapt{display:none!important}
+ .demo-select,#relay,#adapt,.coach-copy{display:none!important}
  :root{font-size:10pt;background:white}
  .shell{width:100%}button,.hero-art,nav,#demo,footer,.hero .row,.journal-right,.eyebrow,#toast,.skip{display:none!important}
  .hero,.journal,.block,.moves,.starter,.steps,.help,.section-intro,.top{display:block;padding:8pt 0;min-height:0;border:0;color:var(--ink);background:white}
