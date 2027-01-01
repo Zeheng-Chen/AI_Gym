@@ -1,5 +1,7 @@
 'use strict';
 const fs=require('node:fs');
+const path=require('node:path');
+const {pathToFileURL}=require('node:url');
 const assert=require('node:assert/strict');
 const {run,fileUrl,local,target}=require('./browser.cjs');
 const issues=[];
@@ -264,8 +266,43 @@ async function checkLive(browser){
   await page.close();
   console.log('投屏页　两套主题、八个环节、计时与切换通过');
 }
+async function checkExtracted(browser){
+  const base=process.env.AI_GYM_EXTRACTED;
+  if(!base)throw Error('Run via package_kit.py --test-browser');
+  const page=await browser.newPage({offline:true,viewport:{width:1280,height:720}});
+  page.on('pageerror',e=>issues.push(String(e)));
+  page.on('request',r=>{if(!/^(file:|data:|blob:|about:)/.test(r.url()))issues.push(r.url())});
+  page.setDefaultTimeout(5000);
+  for(const file of ['学员体验包/AI-Gym练习场.html','组织者完整包/学员/AI-Gym练习场.html']){
+    await page.goto(pathToFileURL(path.join(base,file)).href);
+    await page.click('#hero-button');
+    for(let i=1;i<=3;i++)await page.click('[data-go="'+i+'"]');
+    assert(await page.isVisible('#scene-3'));
+    await page.click('#scene-3 a[href="#relay"]');await page.click('#verify-path');assert(await page.isVisible('#relay-end'));
+    await page.fill('#j2','保留01');const text=await downloaded(page,'#save');
+    assert(text.bytes.toString('utf8').includes('保留01'));
+    await layout(page);
+  }
+  await page.goto(pathToFileURL(path.join(base,'组织者完整包/现场带练.html')).href);
+  await page.click('#next');await page.click('#start');
+  assert.equal(await page.innerText('#start'),'暂停');
+  await page.goto(pathToFileURL(path.join(base,'组织者完整包/准备一期.html')).href);
+  for(const [key,val] of Object.entries({topic:'已定题单中的示例',where:'随通知发放',expected:'三行一致',support:'带练桌',env:'现场协助'})){
+    await page.fill('#'+key,val);
+  }
+  await page.check('#ok');
+  const delivered=await downloaded(page,'#make');
+  const dest=path.join(base,'一次独立发放.html');fs.writeFileSync(dest,delivered.bytes);
+  await page.goto(pathToFileURL(dest).href);await layout(page);
+  assert.equal(await page.innerText('#topic'),'已定题单中的示例');
+  assert(await page.isVisible('#demo'));
+  await page.close();
+  console.log('独立解压后两个包的四份网页及再次导出的文件均通过');
+}
 run(async browser=>{
   const only=process.argv.find(a=>a.endsWith('-only'));
+  if(only)assert(['--student-only','--prep-only','--live-only','--packages-only'].includes(only));
+  if(only==='--packages-only')await checkExtracted(browser);
   if(!only||only==='--student-only')await checkStudent(browser);
   if(!only||only==='--prep-only')await checkOrganizer(browser);
   if(!only||only==='--live-only')await checkLive(browser);
