@@ -1,7 +1,31 @@
-const examples = all('.dialogue section');
+const examples = all('#demo .dialogue section');
+function choosePanel(hash,scroll){
+  if(!['#demo','#relay'].includes(hash))return;
+  one('#demo').hidden=hash!=='#demo';one('#relay').hidden=hash!=='#relay';
+  all('.demo-select a').forEach(a=>{
+    if(a.hash===hash)a.setAttribute('aria-current','step');
+    else a.removeAttribute('aria-current');
+  });
+  if(scroll)one(hash).scrollIntoView({block:'start'});
+}
+all('a[href="#demo"],a[href="#relay"]').forEach(a=>a.addEventListener('click',e=>{
+  if(!e.ctrlKey&&!e.metaKey&&!e.shiftKey&&!e.altKey)choosePanel(a.hash,true);
+}));
+window.addEventListener('hashchange',()=>choosePanel(location.hash,true));
+one('#trust-ai').onclick=()=>{
+  one('#relay-hint').hidden=false;one('#relay-hint').scrollIntoView({block:'nearest'})
+};
+function resetRelay(done){
+  one('#relay-hint').hidden=true;
+  one('#relay-start').hidden=done;one('#relay-end').hidden=!done;
+  one('#relay section:not([hidden]) h3').focus({preventScroll:true});
+  one('#relay .demo-frame').scrollIntoView({block:'nearest'});
+}
+one('#verify-path').onclick=()=>resetRelay(true);
+one('#relay-reset').onclick=()=>resetRelay(false);
 function setScene(n){
   examples.forEach((s,i)=>s.hidden=i!==n);
-  all('.app-canvas').forEach((a,i)=>a.hidden=i!==Math.min(n,2));
+  all('#demo .app-canvas').forEach((a,i)=>a.hidden=i!==Math.min(n,2));
   all('.hint').forEach(h=>h.hidden=true);
   one('#restart').hidden=n===0;one('#copy-example').hidden=n!==0;
   one('h3',examples[n]).focus({preventScroll:true});
@@ -36,6 +60,16 @@ one('#save').onclick=()=>{
   say('请确认文件已保存。如果浏览器阻止下载，可以复制四行到记事本。');
 };
 function configure(data){
+  const relay=data.mode==='relay';
+  const linked=['#demo','#relay'].includes(location.hash);
+  choosePanel(linked?location.hash:relay?'#relay':'#demo',linked);
+  if(relay){
+    one('#hero-title').innerHTML='原对话舍不得动？<br><em>换个窗口接着练。</em>';
+    one('#hero-intro').textContent='原聊天留着，另开一个对话。用四行记录接手一次，再亲自检查 AI 说得对不对。';
+    one('.hero-art').replaceChildren(one('#relay-art').content.cloneNode(true));
+    one('#hero-button').href='#relay';one('#hero-button span').textContent='试一次换聊天';
+    one('#first').textContent='请帮我留下四行。目标和限制、可用版本和操作、已核对的结果、卡点及下一步。不确定的地方写待确认，先别改文件。';
+  }
   const put=(sel,val)=>{if(val)one(sel).textContent=val};
   const addLink=(sel,name,where)=>{
     if(!where)return;
@@ -45,7 +79,8 @@ function configure(data){
     one(sel).append(a)
   };
   put('#period',data.period);put('#topic',data.topic);put('#expected',data.expected);put('#verify',data.verify);
-  put('#intro',data.when);put('#env-info',data.env);put('#support',data.support);
+  put('#intro',data.when);put('#env-info',data.env);put('#support',data.support);put('#materials',data.where);
+  if(data.tools){one('#tools-info').hidden=false;put('#tools-info','本期可使用的工具　'+data.tools)}
   addLink('#material-link','拿本期材料',data.material);
   addLink('#example-link','查看示例',data.example);
   addLink('#archive-link','找往期练习',data.history);

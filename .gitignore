@@ -17,6 +17,10 @@
 # Personal handovers, feedback, drafts and credentials always stay local.
 *Handover*
 *.local.*
+AI-Gym双周练习*.txt
+我的续做卡*.txt
+AI-Gym练习场 (*).html
+AI-Gym-内部底稿*
 .env*
 *.pem
 *.key

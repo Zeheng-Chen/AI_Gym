@@ -17,6 +17,15 @@ nav a:hover{color:var(--teal);text-decoration:underline}
 .starter .checks{width:32px}
 .starter p{font-size:1.08rem;line-height:1.6;max-width:38em}
 .block{padding-block:76px}
+.demo-select{display:flex;gap:28px;align-items:end;margin-top:58px;border-bottom:1px solid var(--rule)}
+.demo-select a{display:block;text-decoration:none;font-weight:750;padding:12px 0;color:var(--muted);border-bottom:4px solid transparent}
+.demo-select a[aria-current]{border-color:var(--teal);color:var(--teal)}
+.example-block{padding:28px 0 72px;scroll-margin-top:58px}
+.relay-card p{font-size:1rem}.relay-card b{background:#dbf5cd}
+#tools-info{padding-bottom:18px;color:var(--lime);font-weight:bold;overflow-wrap:anywhere}
+#environment a{display:inline-block;margin-top:10px}
+#materials:empty{display:none}
+#support,#env-info,#materials,#tools-info,#expected,#verify{white-space:pre-line}
 .section-intro,.demo-base,.scene-label,footer>div{display:flex;justify-content:space-between;gap:16px;align-items:center}
 .section-intro{margin-bottom:28px;align-items:flex-end}
 .section-intro>div{max-width:70%;min-width:0}
@@ -102,6 +111,7 @@ footer .brand{color:var(--lime);font-size:24px}
  .journal-left{padding-right:9%}
 }
 @media(max-width:760px){
+ .demo-select{margin-top:30px;font-size:.91rem;gap:14px}.example-block{padding-bottom:44px;scroll-margin-top:75px}
  .block{padding-block:46px}.compact{padding-top:0}
  .top{min-height:70px;gap:16px}nav{font-size:.86rem;gap:16px}
  .hero{grid-template-columns:58% 42%;padding:35px 0}
@@ -144,6 +154,7 @@ footer .brand{color:var(--lime);font-size:24px}
 }
 @media(max-width:360px){.hero .row{gap:7px}.hero .btn,.hero .linkbtn{font-size:.85rem}.hero .btn{padding:10px}.options button{padding:12px}.steps h3{font-size:1.1rem}}
 @media print{
+ .demo-select,#relay{display:none!important}
  :root{font-size:10pt;background:white}
  .shell{width:100%}button,.hero-art,nav,#demo,footer,.hero .row,.journal-right,.eyebrow,#toast,.skip{display:none!important}
  .hero,.journal,.block,.moves,.starter,.steps,.help,.section-intro,.top{display:block;padding:8pt 0;min-height:0;border:0;color:var(--ink);background:white}

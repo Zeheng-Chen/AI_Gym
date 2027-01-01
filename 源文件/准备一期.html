@@ -1,0 +1,83 @@
+<!doctype html><html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+{{POLICY}}
+<title>AI Gym · 准备一期</title>
+<style>{{COMMON_CSS}}
+{{PREP_CSS}}</style>
+</head><body>
+<header><div class="shell"><div class="brand">{{LOGO}}<span>AI Gym</span></div><span class="eyebrow"><i class="lanes"></i> 组织者　/　离线准备</span></div></header>
+<main class="shell">
+  <section class="title">
+    <div><h1>准备一期双周练习</h1><p>填好既定题目，得到一份独立学员页和配套通知。不会自动发布或上传。</p></div>
+    <div class="row">
+      <button class="btn secondary small" id="import">读取上期底稿</button><input type="file" id="open-json" accept=".json,application/json" hidden>
+      <button class="btn secondary small" id="export">另存底稿</button>
+    </div>
+  </section>
+  <noscript>本地脚本未运行。请直接使用组织包的「纯文字版」和现场印刷包，按原有批准流程发布。</noscript>
+  <div id="work">
+    <div class="left">
+      <div class="panel">
+        <div class="step"><b>01</b><h2>本期主练哪一步？</h2></div>
+        <div class="modes">
+          <label><input name="mode" type="radio" value="ask" checked><span>让 AI 先问我<small>配问号跑道图 · 01</small></span></label>
+          <label><input name="mode" type="radio" value="relay"><span>换个聊天接着做<small>配双窗口图 · 02</small></span></label>
+        </div>
+        <div class="columns">
+          <label>期次 <i>选填</i><input id="period" type="text" placeholder="例如　第 1 期" maxlength="24"></label>
+          <label>何时参加 <i>选填</i><input id="when" type="text" placeholder="开放时间或自练安排" maxlength="90"></label>
+        </div>
+        <label>既定题目 <i>必填</i><input id="topic" type="text" placeholder="照题单填，不在这里重新出题" maxlength="72"></label>
+        <label>材料在哪里 <i>必填</i><input id="where" type="text" maxlength="140" placeholder="例如　与本期通知一同发放，打开练习文件夹"></label>
+        <label>怎样判断做对了 <i>必填</i><textarea id="expected" rows="2" maxlength="260" placeholder="写一个学员能亲自对照的小结果，以及什么不能改。"></textarea></label>
+        <label>容易出错的情况 <i>选填</i><input id="verify" type="text" placeholder="沿用既定题目中的例子" maxlength="180"></label>
+      </div>
+      <div class="panel">
+        <div class="step"><b>02</b><h2>遇到困难，去哪里？</h2></div>
+        <label>练习答疑 <i>必填</i><input id="support" type="text" placeholder="例如　带练桌或已有的内部答疑渠道" maxlength="140"></label>
+        <label>环境检查与求助 <i>必填</i><input id="env" type="text" placeholder="写清检查入口和已有负责人，不填私人联系方式" maxlength="140"></label>
+        <label>获准的 AI 工具 <i>选填</i><input id="tools" type="text" placeholder="只写经确认可使用的工具" maxlength="90"></label>
+        <details id="urls"><summary>已有内部链接？补到学员页和通知中</summary>
+          <p class="note">仅填获准的 HTTPS 地址。没有链接可全部留空，使用上面写的领取方式。不要粘贴带口令、临时授权或访问密钥的地址。</p>
+          <label>固定活动入口 <i>仅用于通知</i><input id="entry" type="url" maxlength="1000" placeholder="默认提示打开同发的学员页"></label>
+          <label>练习材料<input id="material" type="url" maxlength="1000"></label>
+          <label>示例结果<input id="example" type="url" maxlength="1000"></label>
+          <label>环境检查<input id="setup" type="url" maxlength="1000"></label>
+          <label>往期练习<input id="history" type="url" maxlength="1000"></label>
+        </details>
+      </div>
+      <div class="local-help">
+        <h3>下一期少填几项</h3>
+        <p>另存底稿后，下次点“读取上期底稿”。默认只沿用固定入口、往期、工具和求助方式。本期题目、结果和材料请重新核对。</p>
+        <p>底稿只供组织者在获准的工作位置留存。刷新或关闭前记得保存。请勿把填好的内部资料带到个人仓库。</p>
+      </div>
+    </div>
+    <aside>
+      <div class="panel preview">
+        <div class="step"><b>03</b><h2>预览本期通知</h2></div>
+        <div class="mock"><div><span id="mode-name">开口练习</span><strong id="headline">让 AI 来问你。</strong></div><figure id="art">{{TRACK}}</figure></div>
+        <p id="progress"></p>
+        <textarea id="message" aria-label="预览本期通知" rows="9" readonly></textarea>
+        <p id="review" class="note">先核对题目、材料和求助方式。工具不会测试内部链接。用普通学员权限试开文件和链接后再发。</p>
+        <label class="consent"><input type="checkbox" id="ok">我已核对内容、收件范围和使用权限。</label>
+        <div class="row">
+          <button class="btn" id="make" disabled>保存学员页 {{ARROW}}</button>
+          <button class="btn secondary" data-copy="message" id="copy" disabled>复制通知</button>
+          <button class="linkbtn" id="text" disabled>另存纯文字</button>
+        </div>
+        <p class="note" id="tip">只把生成的学员页和获准的练习材料发给学员。不能分发 HTML 时，选“另存纯文字”。</p>
+      </div>
+    </aside>
+  </div>
+</main>
+<dialog id="restore">
+  <h2>想沿用哪些信息？</h2><p id="picked"></p>
+  <p class="note">两种操作都会替换当前表单。若有未保存的内容，请先取消并另存底稿。</p>
+  <div class="row"><button class="btn" id="reuse">只沿用固定信息</button><button class="btn secondary" id="recover">恢复整份</button><button class="linkbtn" id="cancel">取消</button></div>
+</dialog>
+<div id="toast" role="status"></div>
+<template id="other-art">{{RELAY_ART}}</template>
+<script type="application/json" id="student-source">{{STUDENT}}</script>
+<script>{{COMMON_JS}}
+{{PREP_JS}}</script>
+</body></html>

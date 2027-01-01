@@ -42,8 +42,15 @@ def moves():
 
 
 def build():
-    student = render("练习场.html", LEARN_JS=read("练习场.js"), LEARN_CSS=read("练习场.css"), MOVES=moves())
+    from printkit import art
+    student = render("练习场.html", LEARN_JS=read("练习场.js"), LEARN_CSS=read("练习场.css"),
+                     MOVES=moves(), RELAY_ART=art(True,"second"))
     write("学员/AI-Gym练习场.html", student)
+    # Never let a nested HTML closing tag terminate the host script element.
+    template = json.dumps(student, ensure_ascii=False).replace("<", r"\u003c")
+    organizer = render("准备一期.html", STUDENT=template, PREP_JS=read("准备一期.js"),
+                       PREP_CSS=read("准备一期.css"), RELAY_ART=art(True,"other"))
+    write("组织者/准备一期.html", organizer)
 
 
 if __name__ == "__main__":

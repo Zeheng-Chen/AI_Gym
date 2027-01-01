@@ -19,19 +19,24 @@
 <section class="shell hero">
   <div>
     <div class="eyebrow"><i class="lanes"></i> 双周练习　/　零基础也能参加</div>
-    <h1>说不清哪里错了？<br><em>让 AI 来问你。</em></h1>
-    <p>把原来满意的对话留着。另开一个聊天，只要说出你看到的现象，就能开始。</p>
-    <div class="row"><a href="#demo" class="btn">试个 3 分钟示范 {{ARROW}}</a><a class="linkbtn" href="#practice">直接做本期练习</a></div>
+    <h1 id="hero-title">说不清哪里错了？<br><em>让 AI 来问你。</em></h1>
+    <p id="hero-intro">把原来满意的对话留着。另开一个聊天，只要说出你看到的现象，就能开始。</p>
+    <div class="row"><a href="#demo" class="btn" id="hero-button"><span>试个 3 分钟示范</span> {{ARROW}}</a><a class="linkbtn" href="#practice">直接做本期练习</a></div>
     <p class="note">示范离线可用，无需写代码，也不用上传文件。</p>
   </div>
   <div class="hero-art">{{TRACK}}</div>
 </section>
+<template id="relay-art">{{RELAY_ART}}</template>
 <section class="shell starter">
   <div class="eyebrow"><i class="checks"></i>先借你一句</div>
   <p id="first">我不知道这叫什么。请先问我一个看着屏幕就能回答的问题，等我回答。先别改东西。</p>
   <button class="btn lime small" data-copy="first">复制这句话</button>
 </section>
-<section id="demo" class="shell block">
+<div class="shell demo-select" aria-label="切换示范">
+  <a href="#demo">01　说不清，让 AI 问我</a>
+  <a href="#relay">02　做完了，换个聊天继续</a>
+</div>
+<section id="demo" class="shell example-block">
   <div class="section-intro">
     <div><span class="eyebrow"><i class="lanes"></i>三分钟示范</span><h2>屏幕说“已保存”，文件却找不到。</h2></div>
     <p class="note">下面是一段写好的模拟对话。<br>所有画面都是虚构的，不会读取你的电脑。</p>
@@ -85,20 +90,59 @@
         <h3 tabindex="-1">说不出术语，也能查清楚。</h3>
         <p>你找到了保存位置，又亲自确认了三行内容。下次把第一句换成你当时看到的现象。</p>
         <blockquote id="takeaway">我只知道刚才发生了什么，说不清原因。请先问我一个看屏幕就能回答的问题，再告诉我一个不改文件的核对办法。</blockquote>
-        <div class="row"><button class="btn small" data-copy="takeaway">复制这句</button><a class="linkbtn" href="#practice">去做本期练习 {{ARROW}}</a></div>
+        <div class="row"><button class="btn small" data-copy="takeaway">复制这句</button><a class="linkbtn" href="#practice">去做本期练习 {{ARROW}}</a><a class="linkbtn" href="#relay">试试换聊天</a></div>
       </section>
       <div class="demo-base"><button id="restart" hidden>重新看一遍</button><button data-copy="example" id="copy-example">复制示范里的完整问法</button></div>
     </div>
   </div>
   <noscript><p>互动功能已关闭。找到“已保存到「结果」文件夹”，再打开结果对照示例。想复制提示词，可以选中文字后按 Ctrl + C。本期题目、链接和联系人请以活动通知为准。</p></noscript>
 </section>
+<section id="relay" class="shell example-block">
+  <div class="section-intro"><div><span class="eyebrow"><i class="lanes"></i>模拟接手　/　不看旧聊天</span>
+    <h2>两处都叫“试改02”，能保存吗？</h2></div>
+    <p class="note">以前的练习已经做对了。今天你想留住原件，另存一个副本。这里只做判断，不会修改文件。</p>
+  </div>
+  <div class="demo-frame">
+    <div class="display">
+      <div class="app-window">
+        <div class="app-bar"><i></i><i></i><i></i><span>昨天的续做卡</span></div>
+        <div class="app-canvas relay-card">
+          <p>① 我想保留原件和上次的结果。</p>
+          <p>② 副本在 <b>练习 › 试改02</b>。</p>
+          <p>③ 旧版三行都对，新版还没试。</p>
+          <p>④ 先核对完整位置，用新文件名。</p>
+        </div>
+      </div>
+      <div class="scene-label"><span>虚构文件夹，仅供练习</span><i class="checks"></i></div>
+    </div>
+    <div class="dialogue">
+      <section id="relay-start">
+        <span class="index">新聊天　/　模拟回答，可能会错</span>
+        <blockquote>AI 说“最后一个文件夹叫试改02，说明选对了。”</blockquote>
+        <h3 tabindex="-1">但窗口里写着「归档 › 试改02」。</h3>
+        <div class="options"><button id="trust-ai">末尾名字相同，直接保存</button><button id="verify-path">等等，前面的文件夹不同 {{ARROW}}</button></div>
+        <p class="hint" id="relay-hint" hidden>先别保存。看续做卡第 ② 行，再看窗口中「试改02」前面的两个字。它们一样吗？</p>
+      </section>
+      <section id="relay-end" hidden>
+        <span class="index">核对完成　/　旧文件还在</span>
+        <h3 tabindex="-1">你拦住了一次可能的误存。</h3>
+        <p>窗口里是“归档”，卡上是“练习”。先自己核对完整位置和新文件名，防止覆盖。看不明白就停下找人。</p>
+        <blockquote id="relay-takeaway">请教我怎样在自己的屏幕上对比完整位置。先不保存，也不要让我发实际路径。</blockquote>
+        <div class="row"><button class="btn small" data-copy="relay-takeaway">复制问法</button><a class="linkbtn" href="#resume">写我的四行 {{ARROW}}</a></div>
+        <div class="demo-base"><button id="relay-reset">重新看一遍</button><a href="#demo">回看第一次示范</a></div>
+      </section>
+    </div>
+  </div>
+  <noscript><p>两个文件夹的上一级不同，先别保存。只在自己屏幕核对完整位置和新文件名。</p></noscript>
+</section>
 <section id="practice" class="band"><div class="shell block">
   <div class="section-intro"><div><span class="eyebrow"><i class="lanes"></i><span id="period">本期练习</span></span><h2 id="topic">从本期通知拿到题目和材料。</h2></div><p class="note" id="intro">第一次参加或错过了上期，都可以直接开始。<br>只用获准的工具和练习副本。</p></div>
   <div class="steps">
     <article><span>01</span><h3>先看做完的样子</h3><p id="expected">先看题目给的示例结果，选一处你能自己核对的内容。把不能改的部分记下来。</p><div id="example-link"></div></article>
-    <article><span>02</span><h3>只在副本里试</h3><p>保留原文件。复制整个练习文件夹，先查清会读写哪里，再在副本上试一小步。</p><div id="material-link"></div></article>
+    <article><span>02</span><h3>只在副本里试</h3><p>保留原文件。复制整个练习文件夹，先查清会读写哪里，再在副本上试一小步。</p><p id="materials"></p><div id="material-link"></div></article>
     <article><span>03</span><h3>自己核对一遍</h3><p id="verify">对照示例，再试一个容易出错的情况。只有两次都符合预期，才留下这一版。</p><a href="#resume">给下次留四行 {{ARROW}}</a></article>
   </div>
+  <div id="tools-info" hidden></div>
   <details id="environment"><summary>第一次来，怎样确认电脑能用？</summary><p>需要运行代码时，按首次培训指引重新打开 VS Code，找到练习文件夹，亲手做一次环境检查。检查没过或不知道怎么做，就联系环境负责人。无需自己重装软件。</p><p id="env-info"></p></details>
   <div id="archive-link"></div>
 </div></section>

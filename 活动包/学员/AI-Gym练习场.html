@@ -76,6 +76,15 @@ nav a:hover{color:var(--teal);text-decoration:underline}
 .starter .checks{width:32px}
 .starter p{font-size:1.08rem;line-height:1.6;max-width:38em}
 .block{padding-block:76px}
+.demo-select{display:flex;gap:28px;align-items:end;margin-top:58px;border-bottom:1px solid var(--rule)}
+.demo-select a{display:block;text-decoration:none;font-weight:750;padding:12px 0;color:var(--muted);border-bottom:4px solid transparent}
+.demo-select a[aria-current]{border-color:var(--teal);color:var(--teal)}
+.example-block{padding:28px 0 72px;scroll-margin-top:58px}
+.relay-card p{font-size:1rem}.relay-card b{background:#dbf5cd}
+#tools-info{padding-bottom:18px;color:var(--lime);font-weight:bold;overflow-wrap:anywhere}
+#environment a{display:inline-block;margin-top:10px}
+#materials:empty{display:none}
+#support,#env-info,#materials,#tools-info,#expected,#verify{white-space:pre-line}
 .section-intro,.demo-base,.scene-label,footer>div{display:flex;justify-content:space-between;gap:16px;align-items:center}
 .section-intro{margin-bottom:28px;align-items:flex-end}
 .section-intro>div{max-width:70%;min-width:0}
@@ -161,6 +170,7 @@ footer .brand{color:var(--lime);font-size:24px}
  .journal-left{padding-right:9%}
 }
 @media(max-width:760px){
+ .demo-select{margin-top:30px;font-size:.91rem;gap:14px}.example-block{padding-bottom:44px;scroll-margin-top:75px}
  .block{padding-block:46px}.compact{padding-top:0}
  .top{min-height:70px;gap:16px}nav{font-size:.86rem;gap:16px}
  .hero{grid-template-columns:58% 42%;padding:35px 0}
@@ -203,6 +213,7 @@ footer .brand{color:var(--lime);font-size:24px}
 }
 @media(max-width:360px){.hero .row{gap:7px}.hero .btn,.hero .linkbtn{font-size:.85rem}.hero .btn{padding:10px}.options button{padding:12px}.steps h3{font-size:1.1rem}}
 @media print{
+ .demo-select,#relay{display:none!important}
  :root{font-size:10pt;background:white}
  .shell{width:100%}button,.hero-art,nav,#demo,footer,.hero .row,.journal-right,.eyebrow,#toast,.skip{display:none!important}
  .hero,.journal,.block,.moves,.starter,.steps,.help,.section-intro,.top{display:block;padding:8pt 0;min-height:0;border:0;color:var(--ink);background:white}
@@ -230,9 +241,9 @@ footer .brand{color:var(--lime);font-size:24px}
 <section class="shell hero">
   <div>
     <div class="eyebrow"><i class="lanes"></i> 双周练习　/　零基础也能参加</div>
-    <h1>说不清哪里错了？<br><em>让 AI 来问你。</em></h1>
-    <p>把原来满意的对话留着。另开一个聊天，只要说出你看到的现象，就能开始。</p>
-    <div class="row"><a href="#demo" class="btn">试个 3 分钟示范 <svg class="arrow" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 12h17M13 5l7 7-7 7" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="linkbtn" href="#practice">直接做本期练习</a></div>
+    <h1 id="hero-title">说不清哪里错了？<br><em>让 AI 来问你。</em></h1>
+    <p id="hero-intro">把原来满意的对话留着。另开一个聊天，只要说出你看到的现象，就能开始。</p>
+    <div class="row"><a href="#demo" class="btn" id="hero-button"><span>试个 3 分钟示范</span> <svg class="arrow" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 12h17M13 5l7 7-7 7" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="linkbtn" href="#practice">直接做本期练习</a></div>
     <p class="note">示范离线可用，无需写代码，也不用上传文件。</p>
   </div>
   <div class="hero-art"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 646" fill="none" role="img" aria-label="一枚橘色对话气泡穿着跑鞋，沿问号形跑道向前奔跑">
@@ -341,12 +352,99 @@ footer .brand{color:var(--lime);font-size:24px}
 </g>
 </svg></div>
 </section>
+<template id="relay-art"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 646" fill="none" role="img" aria-label="橘色对话气泡从保留的聊天向一个新窗口起跑">
+<defs>
+ <pattern id="secondgrid" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.6" fill="#007565"/></pattern>
+ <path id="secondstar" d="M0-35Q4-4 30 0Q4 5 0 34Q-4 5-29 0Q-4-4 0-35Z"/>
+ <path id="secondballoon" d="M-80-66C-55-88 46-93 82-73C115-55 116 34 85 60C68 76 32 81-8 78L-59 107L-53 74C-91 68-105 52-106 15C-106-16-104-45-80-66Z"/>
+</defs>
+<path fill="url(#secondgrid)" d="M69 76h249v192H69zM382 439h260v120H382z"/>
+<g stroke="#082F30" stroke-width="6" stroke-linejoin="round">
+ <g transform="translate(75 92) rotate(-9 210 172)">
+  <rect x="-5" y="17" width="416" height="337" rx="26" fill="#082F30"/>
+  <rect width="416" height="337" rx="26" fill="#fffdf3"/>
+  <path d="M0 56V26A26 26 0 0 1 26 0H390A26 26 0 0 1 416 26V56Z" fill="#007565"/>
+  <g fill="#d7f669" stroke="none"><circle cx="32" cy="28" r="8"/><circle cx="58" cy="28" r="8"/><circle cx="84" cy="28" r="8"/></g>
+  <g stroke-linecap="round" stroke-width="11"><path d="M40 106H122M42 140H152M42 174H91"/><path d="M42 245H178M42 278h92" stroke="#80b7a6"/></g>
+  <circle cx="270" cy="155" r="74" fill="#d7f669"/>
+  <path d="M234 153l26 29 48-54" stroke-linejoin="round" stroke-linecap="round" stroke-width="16"/>
+ </g>
+ <g transform="translate(249 178) rotate(6 210 172)">
+  <rect x="-4" y="17" width="430" height="338" rx="26" fill="#082F30"/>
+  <rect width="430" height="338" rx="26" fill="#007565"/>
+  <path d="M0 56V26A26 26 0 0 1 26 0H404A26 26 0 0 1 430 26V56Z" fill="#d7f669"/>
+  <g fill="#082F30" stroke="none"><circle cx="32" cy="28" r="8"/><circle cx="58" cy="28" r="8"/><circle cx="84" cy="28" r="8"/></g>
+  <path stroke="#F8F7EF" stroke-width="8" stroke-linecap="round" d="M40 97h94m-94 34h55m-55 34h34"/>
+ </g>
+ <path fill="#FF7049" d="M490 82Q557 31 626 97L642 71L672 150L585 155L604 130Q559 87 490 82Z"/>
+ <path d="M150 453L21 484m100-1-71 18m140 17-54 14" stroke-linecap="round" stroke="#007565"/>
+ <use href="#secondstar" transform="translate(415 591) scale(.75)" fill="#FF7049"/>
+ <use href="#secondstar" transform="translate(52 80) scale(.8)" fill="#D7F669"/>
+ <use href="#secondstar" transform="translate(703 193) scale(.65)" fill="#F8F7EF"/>
+</g>
+
+<g transform="translate(469 355) rotate(-11)" stroke="#082F30" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+ <ellipse rx="105" ry="13" cx="16" cy="229" fill="#082F30" stroke="none" transform="rotate(10 16 229)"/>
+ <!-- rear bent leg -->
+ <path d="M-4 39Q-77 174-214 88" stroke-width="34"/>
+ <path d="M-4 39Q-77 174-214 88" stroke-width="22" stroke="#F9F7EB"/>
+ <g transform="translate(-224 86) rotate(-69)">
+  <path d="M-22-20h47V0l32 16Q73 25 60 41l-81 1C-29 25-32 4-22-20Z" fill="#FF6845"/>
+  <path d="M-26 28q42 6 89 2l4 13h-91z" fill="#F9F7EB"/>
+  <path d="M26-1l-5 8M36 5l-5 8" stroke-width="4"/>
+  <path d="M-14 1H3l-4 11h-13z" stroke-width="3" fill="#D7F669"/>
+ </g>
+ <!-- far waving arm -->
+ <path d="M74 24Q133 101 160-1" stroke-width="29"/>
+ <path d="M74 24Q133 101 160-1" stroke-width="18" stroke="#FCFAF0"/>
+ <g transform="translate(166 -2) rotate(28)">
+  <path d="M-15 16c-18-1-31-20-25-29 4-6 13-6 18 1l-1-24c0-10 13-12 16-4 4-18 19-12 19-2 10-7 18 3 17 13 13-3 16 20 3 35-6 7-16 10-18 12Z" fill="#D7F669"/>
+  <path d="M-7-38v9m19-12v10m17 2-1 6m-51 11q14-1 20 8" stroke-width="4"/>
+  <path d="M-17 11l36 1v14h-36Z" fill="#FF6845"/>
+ </g>
+ <!-- near leg -->
+ <path d="M-6 43Q30 115 104 85L125 164" stroke-width="38"/>
+ <path d="M-6 43Q30 115 104 85L125 164" stroke-width="26" stroke="#F9F7EB"/>
+ <path d="M99 125l26-7m-23 17 26-7" stroke-width="4"/>
+ <g transform="translate(128 163) rotate(-15)">
+  <path d="M-24-20H21L32 1Q70-4 77 14Q83 28 49 35L-27 33Q-37 19-24-20Z" fill="#FF6845"/>
+  <path d="M-31 24Q37 30 77 15l1 14Q48 45-29 38Z" fill="#FDFAF0"/>
+  <path d="M37 2l-6 11M48 2l-5 8" stroke-width="4"/>
+  <path d="M-13-3 0 4l17-7-10 15-20-4Z" stroke-width="3" fill="#D7F669"/>
+ </g>
+ <use href="#secondballoon" x="-5" y="7" fill="#082F30"/>
+ <use href="#secondballoon" fill="#FF7049"/>
+ <path d="M-98 23Q-96 68-53 68Q-7 77 38 69" stroke="#D9462C" stroke-width="7"/>
+ <path d="M-79-38q8-18 25-19" stroke="#FFB99C" stroke-width="7"/>
+ <g stroke="none" fill="#082F30">
+  <ellipse cx="14" cy="-13" rx="8" ry="20"/><ellipse cx="60" cy="-13" rx="8" ry="20"/>
+ </g>
+ <path d="M12 20Q39 48 66 15"/>
+ <!-- headband -->
+ <path d="M-98-48Q-122-76-159-79Q-139-52-110-43Q-148-53-171-38Q-131-24-98-32Z" fill="#D7F669"/>
+ <path d="M-101-51Q-54-70 96-58L102-39Q-16-50-106-26Z" fill="#D7F669"/>
+ <!-- near arm and gloved hand -->
+ <path d="M-71 0Q-127-2-148 35" stroke-width="32"/>
+ <path d="M-71 0Q-127-2-148 35" stroke-width="20" stroke="#F9F7EB"/>
+ <g transform="translate(-156 45) rotate(-50)">
+  <path d="M-22-20Q-36-17-35 5C-35 16-23 27-14 23Q-5 30 2 23Q14 25 15 15Q25 17 27 7L21-14 7-23Z" fill="#D7F669"/>
+  <path d="M-14 22l2-10m14 11 1-11m12 3-2-9" stroke-width="3.5"/>
+  <path d="M-15-18Q4-27 12-5Q15 4 4 5L-7 0" fill="#D7F669" stroke-width="4"/>
+  <path fill="#FF6845" d="M-17-32H19v13H-17z"/>
+ </g>
+</g>
+
+</svg></template>
 <section class="shell starter">
   <div class="eyebrow"><i class="checks"></i>先借你一句</div>
   <p id="first">我不知道这叫什么。请先问我一个看着屏幕就能回答的问题，等我回答。先别改东西。</p>
   <button class="btn lime small" data-copy="first">复制这句话</button>
 </section>
-<section id="demo" class="shell block">
+<div class="shell demo-select" aria-label="切换示范">
+  <a href="#demo">01　说不清，让 AI 问我</a>
+  <a href="#relay">02　做完了，换个聊天继续</a>
+</div>
+<section id="demo" class="shell example-block">
   <div class="section-intro">
     <div><span class="eyebrow"><i class="lanes"></i>三分钟示范</span><h2>屏幕说“已保存”，文件却找不到。</h2></div>
     <p class="note">下面是一段写好的模拟对话。<br>所有画面都是虚构的，不会读取你的电脑。</p>
@@ -400,20 +498,59 @@ footer .brand{color:var(--lime);font-size:24px}
         <h3 tabindex="-1">说不出术语，也能查清楚。</h3>
         <p>你找到了保存位置，又亲自确认了三行内容。下次把第一句换成你当时看到的现象。</p>
         <blockquote id="takeaway">我只知道刚才发生了什么，说不清原因。请先问我一个看屏幕就能回答的问题，再告诉我一个不改文件的核对办法。</blockquote>
-        <div class="row"><button class="btn small" data-copy="takeaway">复制这句</button><a class="linkbtn" href="#practice">去做本期练习 <svg class="arrow" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 12h17M13 5l7 7-7 7" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+        <div class="row"><button class="btn small" data-copy="takeaway">复制这句</button><a class="linkbtn" href="#practice">去做本期练习 <svg class="arrow" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 12h17M13 5l7 7-7 7" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="linkbtn" href="#relay">试试换聊天</a></div>
       </section>
       <div class="demo-base"><button id="restart" hidden>重新看一遍</button><button data-copy="example" id="copy-example">复制示范里的完整问法</button></div>
     </div>
   </div>
   <noscript><p>互动功能已关闭。找到“已保存到「结果」文件夹”，再打开结果对照示例。想复制提示词，可以选中文字后按 Ctrl + C。本期题目、链接和联系人请以活动通知为准。</p></noscript>
 </section>
+<section id="relay" class="shell example-block">
+  <div class="section-intro"><div><span class="eyebrow"><i class="lanes"></i>模拟接手　/　不看旧聊天</span>
+    <h2>两处都叫“试改02”，能保存吗？</h2></div>
+    <p class="note">以前的练习已经做对了。今天你想留住原件，另存一个副本。这里只做判断，不会修改文件。</p>
+  </div>
+  <div class="demo-frame">
+    <div class="display">
+      <div class="app-window">
+        <div class="app-bar"><i></i><i></i><i></i><span>昨天的续做卡</span></div>
+        <div class="app-canvas relay-card">
+          <p>① 我想保留原件和上次的结果。</p>
+          <p>② 副本在 <b>练习 › 试改02</b>。</p>
+          <p>③ 旧版三行都对，新版还没试。</p>
+          <p>④ 先核对完整位置，用新文件名。</p>
+        </div>
+      </div>
+      <div class="scene-label"><span>虚构文件夹，仅供练习</span><i class="checks"></i></div>
+    </div>
+    <div class="dialogue">
+      <section id="relay-start">
+        <span class="index">新聊天　/　模拟回答，可能会错</span>
+        <blockquote>AI 说“最后一个文件夹叫试改02，说明选对了。”</blockquote>
+        <h3 tabindex="-1">但窗口里写着「归档 › 试改02」。</h3>
+        <div class="options"><button id="trust-ai">末尾名字相同，直接保存</button><button id="verify-path">等等，前面的文件夹不同 <svg class="arrow" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 12h17M13 5l7 7-7 7" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+        <p class="hint" id="relay-hint" hidden>先别保存。看续做卡第 ② 行，再看窗口中「试改02」前面的两个字。它们一样吗？</p>
+      </section>
+      <section id="relay-end" hidden>
+        <span class="index">核对完成　/　旧文件还在</span>
+        <h3 tabindex="-1">你拦住了一次可能的误存。</h3>
+        <p>窗口里是“归档”，卡上是“练习”。先自己核对完整位置和新文件名，防止覆盖。看不明白就停下找人。</p>
+        <blockquote id="relay-takeaway">请教我怎样在自己的屏幕上对比完整位置。先不保存，也不要让我发实际路径。</blockquote>
+        <div class="row"><button class="btn small" data-copy="relay-takeaway">复制问法</button><a class="linkbtn" href="#resume">写我的四行 <svg class="arrow" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 12h17M13 5l7 7-7 7" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+        <div class="demo-base"><button id="relay-reset">重新看一遍</button><a href="#demo">回看第一次示范</a></div>
+      </section>
+    </div>
+  </div>
+  <noscript><p>两个文件夹的上一级不同，先别保存。只在自己屏幕核对完整位置和新文件名。</p></noscript>
+</section>
 <section id="practice" class="band"><div class="shell block">
   <div class="section-intro"><div><span class="eyebrow"><i class="lanes"></i><span id="period">本期练习</span></span><h2 id="topic">从本期通知拿到题目和材料。</h2></div><p class="note" id="intro">第一次参加或错过了上期，都可以直接开始。<br>只用获准的工具和练习副本。</p></div>
   <div class="steps">
     <article><span>01</span><h3>先看做完的样子</h3><p id="expected">先看题目给的示例结果，选一处你能自己核对的内容。把不能改的部分记下来。</p><div id="example-link"></div></article>
-    <article><span>02</span><h3>只在副本里试</h3><p>保留原文件。复制整个练习文件夹，先查清会读写哪里，再在副本上试一小步。</p><div id="material-link"></div></article>
+    <article><span>02</span><h3>只在副本里试</h3><p>保留原文件。复制整个练习文件夹，先查清会读写哪里，再在副本上试一小步。</p><p id="materials"></p><div id="material-link"></div></article>
     <article><span>03</span><h3>自己核对一遍</h3><p id="verify">对照示例，再试一个容易出错的情况。只有两次都符合预期，才留下这一版。</p><a href="#resume">给下次留四行 <svg class="arrow" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 12h17M13 5l7 7-7 7" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg></a></article>
   </div>
+  <div id="tools-info" hidden></div>
   <details id="environment"><summary>第一次来，怎样确认电脑能用？</summary><p>需要运行代码时，按首次培训指引重新打开 VS Code，找到练习文件夹，亲手做一次环境检查。检查没过或不知道怎么做，就联系环境负责人。无需自己重装软件。</p><p id="env-info"></p></details>
   <div id="archive-link"></div>
 </div></section>
@@ -518,10 +655,34 @@ document.addEventListener('click',e=>{
   const btn=e.target.closest('[data-copy]');
   if(btn)copyFrom(document.getElementById(btn.dataset.copy));
 });
-const examples = all('.dialogue section');
+const examples = all('#demo .dialogue section');
+function choosePanel(hash,scroll){
+  if(!['#demo','#relay'].includes(hash))return;
+  one('#demo').hidden=hash!=='#demo';one('#relay').hidden=hash!=='#relay';
+  all('.demo-select a').forEach(a=>{
+    if(a.hash===hash)a.setAttribute('aria-current','step');
+    else a.removeAttribute('aria-current');
+  });
+  if(scroll)one(hash).scrollIntoView({block:'start'});
+}
+all('a[href="#demo"],a[href="#relay"]').forEach(a=>a.addEventListener('click',e=>{
+  if(!e.ctrlKey&&!e.metaKey&&!e.shiftKey&&!e.altKey)choosePanel(a.hash,true);
+}));
+window.addEventListener('hashchange',()=>choosePanel(location.hash,true));
+one('#trust-ai').onclick=()=>{
+  one('#relay-hint').hidden=false;one('#relay-hint').scrollIntoView({block:'nearest'})
+};
+function resetRelay(done){
+  one('#relay-hint').hidden=true;
+  one('#relay-start').hidden=done;one('#relay-end').hidden=!done;
+  one('#relay section:not([hidden]) h3').focus({preventScroll:true});
+  one('#relay .demo-frame').scrollIntoView({block:'nearest'});
+}
+one('#verify-path').onclick=()=>resetRelay(true);
+one('#relay-reset').onclick=()=>resetRelay(false);
 function setScene(n){
   examples.forEach((s,i)=>s.hidden=i!==n);
-  all('.app-canvas').forEach((a,i)=>a.hidden=i!==Math.min(n,2));
+  all('#demo .app-canvas').forEach((a,i)=>a.hidden=i!==Math.min(n,2));
   all('.hint').forEach(h=>h.hidden=true);
   one('#restart').hidden=n===0;one('#copy-example').hidden=n!==0;
   one('h3',examples[n]).focus({preventScroll:true});
@@ -556,6 +717,16 @@ one('#save').onclick=()=>{
   say('请确认文件已保存。如果浏览器阻止下载，可以复制四行到记事本。');
 };
 function configure(data){
+  const relay=data.mode==='relay';
+  const linked=['#demo','#relay'].includes(location.hash);
+  choosePanel(linked?location.hash:relay?'#relay':'#demo',linked);
+  if(relay){
+    one('#hero-title').innerHTML='原对话舍不得动？<br><em>换个窗口接着练。</em>';
+    one('#hero-intro').textContent='原聊天留着，另开一个对话。用四行记录接手一次，再亲自检查 AI 说得对不对。';
+    one('.hero-art').replaceChildren(one('#relay-art').content.cloneNode(true));
+    one('#hero-button').href='#relay';one('#hero-button span').textContent='试一次换聊天';
+    one('#first').textContent='请帮我留下四行。目标和限制、可用版本和操作、已核对的结果、卡点及下一步。不确定的地方写待确认，先别改文件。';
+  }
   const put=(sel,val)=>{if(val)one(sel).textContent=val};
   const addLink=(sel,name,where)=>{
     if(!where)return;
@@ -565,7 +736,8 @@ function configure(data){
     one(sel).append(a)
   };
   put('#period',data.period);put('#topic',data.topic);put('#expected',data.expected);put('#verify',data.verify);
-  put('#intro',data.when);put('#env-info',data.env);put('#support',data.support);
+  put('#intro',data.when);put('#env-info',data.env);put('#support',data.support);put('#materials',data.where);
+  if(data.tools){one('#tools-info').hidden=false;put('#tools-info','本期可使用的工具　'+data.tools)}
   addLink('#material-link','拿本期材料',data.material);
   addLink('#example-link','查看示例',data.example);
   addLink('#archive-link','找往期练习',data.history);

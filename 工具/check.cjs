@@ -51,6 +51,14 @@ async function checkStudent(browser){
     await page.locator('#restart').click();
     assert(await page.locator('#scene-0').isVisible());
     assert(!await page.locator('#hint-0').isVisible());
+    await page.click('.demo-select [href="#relay"]');
+    assert(await page.locator('.relay-card').isVisible());
+    await page.click('#trust-ai');assert(await page.locator('#relay-hint').isVisible());
+    await page.click('#verify-path');assert(await page.locator('#relay-end').isVisible());
+    await layout(page);await page.click('#relay-reset');
+    assert(await page.locator('#relay-start').isVisible());
+    await page.click('.demo-select [href="#demo"]');
+    assert(await page.locator('#scene-0').isVisible());
     await page.evaluate(()=>document.querySelectorAll('details').forEach(d=>d.open=true));
     await layout(page);
     assert.equal(await page.locator('.moves details').count(),6);
@@ -87,8 +95,85 @@ async function checkStudent(browser){
   assert((await p.locator('body').innerText()).includes('互动功能已关闭'));
   await p.close();
 }
+async function checkOrganizer(browser){
+  const host=['活动包','组织者','准备一期.html'];
+  for(const [w,h] of sizes){
+    const p=await openPage(browser,host,w,h);
+    await layout(p);
+    await p.click('#urls summary');
+    await layout(p);
+    await p.close();
+  }
+  const p=await openPage(browser,host);
+  const data={
+    period:'第 2 期',when:'开放自练',topic:'核对样例－测试 $& "安全符号" <示意> & 文本',where:'见本期通知附件',
+    expected:'三行一致，保留原件。\n上下两行均需对照。',verify:'检查不同文件夹的同名情况。',
+    support:'带练桌',env:'环境负责人',tools:'已获准的培训工具',
+    entry:'https://example.invalid/home',material:'https://example.invalid/练习材料',
+    setup:'https://example.invalid/setup',history:'https://example.invalid/history',example:'https://example.invalid/result'
+  };
+  assert(await p.isDisabled('#make'));
+  await p.click('#urls summary');
+  await p.check('input[value=relay]');
+  for(const [id,val] of Object.entries(data))await p.fill('#'+id,val);
+  assert(!await p.isDisabled('#ok'));
+  await p.check('#ok');assert(!await p.isDisabled('#make'));
+  await p.fill('#period','【期次】');assert(await p.isDisabled('#ok'));assert(await p.isDisabled('#make'));
+  await p.fill('#period',data.period);
+  for(const bad of ['缺少协议','https://example.invalid/?sig=example','https://example.invalid/?token=demo']){
+    await p.fill('#material',bad);assert(await p.isDisabled('#ok'));
+  }
+  await p.fill('#material',data.material);
+  const draft=await downloaded(p,'#export');
+  const doc=JSON.parse(draft.bytes.toString('utf8'));assert.deepEqual(doc.data,{mode:'relay',...data});
+  await p.check('#ok');await p.click('#copy');
+  assert((await p.evaluate(()=>window.testClipboard)).includes(data.entry));
+  const res=await downloaded(p,'#make'),txt=await downloaded(p,'#text');
+  assert.equal(res.name,'AI-Gym练习场.html');
+  const msg=txt.bytes.toString('utf8');
+  assert(!msg.includes('html')&&msg.includes(data.topic)&&msg.includes('续')&&msg.includes(data.material));
+  assert(!res.bytes.toString().includes('example.invalid/home'));
+  fs.writeFileSync(target('tmp','测试导出.html'),res.bytes);
+  const s=await openPage(browser,['tmp','测试导出.html']);
+  await layout(s);
+  assert.equal(await s.locator('#topic').innerText(),data.topic);
+  assert((await s.locator('#hero-title').innerText()).includes('原对话'));
+  assert((await s.locator('#support').innerText()).includes(data.env));
+  assert.equal(await s.locator('#expected').innerText(),data.expected);
+  assert.equal(await s.locator('#material-link a').getAttribute('href'),new URL(data.material).href);
+  assert.equal(await s.locator('a[target="_blank"]').count(),4);
+  assert.equal(await s.locator('a[target="_blank"][rel="noopener noreferrer"]').count(),4);
+  await s.click('#hero-button');assert(await s.isVisible('#relay-start'));
+  await s.click('#verify-path');assert(await s.isVisible('#relay-end'));
+  await s.click('#relay-end a[href="#demo"]');assert(await s.isVisible('#scene-0'));
+  await s.click('#hero-button');assert(await s.isVisible('#relay-end'));
+  await s.close();
+  const up=async buffer=>p.setInputFiles('#open-json',{name:draft.name,mimeType:'application/json',buffer});
+  await p.fill('#topic','现在的草稿');
+  await up(Buffer.from('这不是底稿'));await p.waitForFunction(()=>document.querySelector('#toast').textContent.includes('没有读入'));
+  assert.equal(await p.inputValue('#topic'),'现在的草稿');
+  await up(draft.bytes);await p.click('#cancel');assert.equal(await p.inputValue('#topic'),'现在的草稿');
+  await up(draft.bytes);await p.click('#reuse');assert.equal(await p.inputValue('#topic'),'');
+  for(const id of ['material','example','expected','where','verify','when','period'])assert.equal(await p.inputValue('#'+id),'');
+  assert.equal(await p.inputValue('#setup'),data.setup);
+  assert(await p.isDisabled('#ok'));
+  await up(draft.bytes);await p.click('#recover');
+  for(const [id,val] of Object.entries(data))assert.equal(await p.inputValue('#'+id),val);
+  await p.check('input[value=ask]');
+  await p.fill('#entry','');await p.fill('#material','');await p.fill('#example','');await p.fill('#setup','');await p.fill('#history','');
+  await p.check('#ok');
+  assert((await p.inputValue('#message')).includes('AI-Gym练习场.html'));
+  const plain=await downloaded(p,'#make');
+  fs.writeFileSync(target('tmp','无链接导出.html'),plain.bytes);
+  const offline=await openPage(browser,['tmp','无链接导出.html'],390,844);
+  assert.equal(await offline.locator('a[target="_blank"]').count(),0);
+  assert(await offline.isVisible('#demo'));await layout(offline);
+  await offline.close();await p.close();
+  console.log('组织者页　底稿、纯文本、通知、两种导出和离线接手均通过');
+}
 run(async browser=>{
-  await checkStudent(browser);
+  if(!process.argv.includes('--prep-only'))await checkStudent(browser);
+  await checkOrganizer(browser);
   assert.deepEqual(issues,[]);
   console.log('离线检查完成，未访问外部地址。');
 }).catch(e=>{console.error(e);process.exitCode=1});

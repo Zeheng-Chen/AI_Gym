@@ -1,0 +1,41 @@
+header{background:var(--ink);color:var(--cream)}
+header .shell,.title,.step{display:flex;align-items:center;justify-content:space-between;gap:22px}
+header .shell{min-height:78px}
+header .brand{color:var(--lime)}
+.title{margin:42px 0 32px;flex-wrap:wrap}
+.title h1{font-size:clamp(1.85rem,3.2vw,2.8rem);margin-bottom:10px}
+.title p{color:var(--muted)}
+#work{display:grid;grid-template-columns:1.12fr 1fr;align-items:start;gap:28px;padding-bottom:78px}
+.left,aside{min-width:0}
+aside{position:sticky;top:12px}
+.panel{background:white;border:1px solid var(--rule);border-radius:14px;padding:27px;margin-bottom:20px}
+.step{justify-content:start;gap:12px;margin-bottom:22px;align-items:baseline}
+.step b{color:var(--teal);font:italic 900 1.5rem/1 var(--eng);letter-spacing:-.04em}
+h2{font-size:1.42rem}label{display:block;margin-top:18px}
+.modes,.columns{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.modes label{cursor:pointer;display:flex;align-items:start;padding:16px 12px;gap:9px;margin:0;border:1px solid var(--rule);border-radius:9px}
+.modes label:has(input:checked){background:#eff7de;border-color:var(--teal)}
+.modes small{display:block;color:var(--muted);font-weight:500;font-size:.83rem;margin-top:3px}
+input[type=radio],input[type=checkbox]{accent-color:var(--teal);width:19px;height:19px;flex-shrink:0;margin:3px 0}
+label i{font-style:normal;font-weight:500;font-size:.8rem;color:var(--muted);padding-left:8px}
+details{margin-top:24px;border-top:1px solid var(--rule);padding-top:18px}
+summary{cursor:pointer;font-weight:bold}
+.note,.local-help p{margin-top:12px}
+.local-help{color:var(--muted);padding:12px 24px;font-size:.94rem}
+.local-help h3{color:var(--ink);font-size:1.1rem}
+.mock{display:grid;grid-template-columns:1fr 34%;align-items:center;padding:14px 22px;border-radius:8px;background:var(--paper);gap:8px}
+.mock span{font-size:.88rem}.mock strong{font-weight:900;font-size:clamp(1rem,2vw,1.55rem);display:block;line-height:1.4;margin-top:4px}
+.mock svg{width:100%}
+#message{padding:12px 16px;background:#f7f9f7;border-color:var(--rule);min-height:180px;line-height:1.6;resize:vertical}
+#progress{color:var(--teal);font-weight:700;font-size:.9rem;margin:16px 0 8px}
+#progress.error{color:#923313}
+[aria-invalid=true]{border-color:#923313!important}
+.consent{display:flex;gap:9px;align-items:start;cursor:pointer;margin:14px 0}
+.preview .row{gap:14px}
+dialog{color:var(--ink);padding:32px;border-radius:16px;border:1px solid var(--ink);width:min(94vw,520px)}
+dialog::backdrop{background:#082f306b}
+#picked{margin:12px 0}dialog .row{margin-top:24px}
+@media(max-width:1000px){.panel{padding:19px}#work{gap:14px}.modes{grid-template-columns:1fr}.modes label{padding:11px 16px}.modes small{display:inline;margin-left:9px}}
+@media(max-width:770px){#work{display:block}aside{position:static}header .eyebrow{font-size:.75rem}.title{margin:24px 0}.local-help{padding:8px 10px 26px}header .shell{min-height:64px}}
+@media(max-width:470px){header .lanes{display:none}.columns{grid-template-columns:1fr;gap:0}.modes small{display:block;margin-left:0}.panel{padding:16px}h2{font-size:1.18rem}.mock{padding:12px}.title .row{gap:8px}.title .btn{font-size:.84rem;min-height:42px;padding:9px 11px}}
+@media print{#work,.title,dialog{display:none!important}body::after{content:"底稿仅供组织者留存。打印请使用学员页或纯文字版。";display:block;margin:3em}}
